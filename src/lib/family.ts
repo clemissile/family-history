@@ -184,3 +184,29 @@ export function siblingsOf(id: string): Person[] {
   }
   return [...ids].map((c) => personsById.get(c)!).filter(Boolean)
 }
+
+/**
+ * Restreint l'arbre centré sur `rootId` : ses frères et sœurs (y compris demi-frères/sœurs) sont
+ * affichés seuls, sans leurs conjoints ni leurs enfants. La descendance de la racine reste complète.
+ * Renvoie aussi les personnes ainsi « repliées », pour signaler qu'elles ont une famille non affichée.
+ */
+export function focusTreeNodes(nodes: Node[], rootId: string): { nodes: Node[]; collapsed: Set<string> } {
+  const byId = new Map(nodes.map((n) => [n.id, n]))
+  const root = byId.get(rootId)
+  const collapsed = new Set<string>()
+  if (!root) return { nodes, collapsed }
+
+  const siblings = new Set<string>()
+  for (const parent of root.parents) {
+    for (const child of byId.get(parent.id)?.children ?? []) {
+      if (child.id !== rootId) siblings.add(child.id)
+    }
+  }
+
+  const result = nodes.map((n) => {
+    if (!siblings.has(n.id) || (n.spouses.length === 0 && n.children.length === 0)) return n
+    collapsed.add(n.id)
+    return { ...n, spouses: [], children: [] }
+  })
+  return { nodes: result, collapsed }
+}

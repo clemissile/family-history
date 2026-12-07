@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import calcTree from 'relatives-tree'
 import type { Node } from 'relatives-tree/lib/types'
-import { personsById } from '../lib/family'
+import { focusTreeNodes, personsById } from '../lib/family'
 import { PersonCard } from './PersonCard'
 
 // relatives-tree raisonne en « demi-cases » : une personne occupe 2×2 unités.
@@ -45,7 +45,10 @@ interface Props {
 }
 
 export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: Props) {
-  const tree = useMemo(() => calcTree(nodes, { rootId }), [nodes, rootId])
+  const { tree, collapsed } = useMemo(() => {
+    const focused = focusTreeNodes(nodes, rootId)
+    return { tree: calcTree(focused.nodes, { rootId }), collapsed: focused.collapsed }
+  }, [nodes, rootId])
   const width = tree.canvas.width * HALF_W + PADDING * 2
   const height = tree.canvas.height * HALF_H + PADDING * 2
 
@@ -248,7 +251,7 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
                 person={person}
                 isRoot={node.id === rootId}
                 isSelected={node.id === selectedId}
-                hasSubTree={node.hasSubTree}
+                hasSubTree={node.hasSubTree || collapsed.has(node.id)}
                 onSelect={() => onSelect(node.id)}
                 onRecenter={() => onRecenter(node.id)}
               />
