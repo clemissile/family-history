@@ -1,5 +1,5 @@
 import type { Person } from '../types'
-import { lifespan } from '../lib/family'
+import { fullName, lifespan, marriedNameLabel } from '../lib/family'
 
 interface Props {
   person: Person
@@ -38,14 +38,14 @@ export function PersonCard({ person, isRoot, isSelected, hasSubTree, onSelect, o
             ].join(' ')}
           >
             {person.firstName[0]}
-            {person.lastName[0]}
+            {(person.birthName ?? person.lastName)[0]}
           </div>
         )}
         <div className="w-full truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
-          {person.firstName} {person.lastName}
+          {fullName(person)}
           {deceased && <span className="ml-1 text-slate-400 dark:text-slate-500">†</span>}
         </div>
-        {person.birthName && <div className="-mt-1 truncate text-xs text-slate-500 dark:text-slate-400">née {person.birthName}</div>}
+        {person.birthName && <div className="-mt-1 w-full truncate text-xs text-slate-500 dark:text-slate-400">{marriedNameLabel(person)}</div>}
         <div className="text-xs text-slate-500 dark:text-slate-400">{lifespan(person)}</div>
       </button>
 

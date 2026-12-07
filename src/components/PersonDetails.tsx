@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { documentsOf } from '../lib/documents'
-import { age, formatDate, fullName, parentsOf, siblingsOf, unionsOf } from '../lib/family'
+import { age, formatDate, fullName, marriedNameLabel, parentsOf, siblingsOf, unionsOf } from '../lib/family'
 import type { LifeEvent, Person } from '../types'
 import type { ViewMode } from './ViewSwitch'
 import { DocumentThumb } from './DocumentThumb'
@@ -88,7 +88,7 @@ export function PersonDetails({
       <div className="flex items-start justify-between gap-2 sticky top-0 z-10 border-b border-slate-100 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="min-w-0">
           <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">{fullName(person)}</h2>
-          {person.birthName && <p className="text-sm text-slate-500 dark:text-slate-400">née {person.birthName}</p>}
+          {person.birthName && <p className="text-sm text-slate-500 dark:text-slate-400">{marriedNameLabel(person)}</p>}
           {person.occupation && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{person.occupation}</p>}
         </div>
         <button type="button" onClick={onClose} className="-m-1 flex h-9 w-9 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer" title="Fermer" aria-label="Fermer">

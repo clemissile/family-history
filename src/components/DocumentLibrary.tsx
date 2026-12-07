@@ -7,7 +7,7 @@ import { DocumentThumb } from './DocumentThumb'
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
 function searchableText(d: FamilyDocument) {
-  const names = d.personIds.map((id) => personsById.get(id)).map((p) => (p ? `${fullName(p)} ${p.birthName ?? ''}` : ''))
+  const names = d.personIds.map((id) => personsById.get(id)).map((p) => (p ? `${fullName(p)} ${p.lastName}` : ''))
   return normalize([d.title, d.place, d.description, d.transcription, d.source, d.date, ...names].filter(Boolean).join(' '))
 }
 

@@ -122,8 +122,15 @@ export function buildTreeNodes(): Node[] {
   return [...rels].map(([id, r]) => ({ id, gender: genders.get(id)!, ...r }))
 }
 
+/** Nom affiché : prénom + nom de naissance (les femmes mariées apparaissent sous leur nom de jeune fille). */
 export function fullName(p: Person): string {
-  return `${p.firstName} ${p.lastName}`
+  return `${p.firstName} ${p.birthName ?? p.lastName}`
+}
+
+/** « épouse Dupont » quand un nom de naissance est renseigné (nom d'usage issu du mariage), sinon null. */
+export function marriedNameLabel(p: Person): string | null {
+  if (!p.birthName) return null
+  return `${p.gender === 'female' ? 'épouse' : 'époux'} ${p.lastName}`
 }
 
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
