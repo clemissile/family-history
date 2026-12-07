@@ -1,9 +1,21 @@
 @import "tailwindcss";
 
+/* Le mode sombre est piloté par la classe .dark sur <html> (voir src/lib/theme.ts) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html,
 body,
 #root {
   height: 100%;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: #020617; /* slate-950 */
 }
 
 body {

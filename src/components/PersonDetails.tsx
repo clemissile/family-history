@@ -15,7 +15,7 @@ const STATUS_LABEL = { married: 'Marié(e)s', divorced: 'Divorcé(e)s', partners
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">{title}</h3>
+      <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-400 uppercase dark:text-slate-500 dark:text-slate-400">{title}</h3>
       {children}
     </section>
   )
@@ -28,7 +28,7 @@ function PersonLink({ person, onSelect }: { person: Person; onSelect: (id: strin
       onClick={() => onSelect(person.id)}
       className={[
         'rounded-full px-2.5 py-1 text-sm transition cursor-pointer',
-        person.gender === 'male' ? 'bg-sky-50 text-sky-800 hover:bg-sky-100' : 'bg-rose-50 text-rose-800 hover:bg-rose-100',
+        person.gender === 'male' ? 'bg-sky-50 text-sky-800 hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-200 dark:hover:bg-sky-900' : 'bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-200 dark:hover:bg-rose-900',
       ].join(' ')}
     >
       {fullName(person)}
@@ -40,9 +40,9 @@ function EventLine({ label, event }: { label: string; event?: LifeEvent | null }
   if (!event || (!event.date && !event.place)) return null
   return (
     <p>
-      <span className="text-slate-500">{label} </span>
+      <span className="text-slate-500 dark:text-slate-400">{label} </span>
       {formatDate(event.date)}
-      {event.place && <span className="text-slate-500"> à {event.place}</span>}
+      {event.place && <span className="text-slate-500 dark:text-slate-400"> à {event.place}</span>}
     </p>
   )
 }
@@ -55,19 +55,19 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
   const female = person.gender === 'female'
 
   return (
-    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-slate-200 bg-white">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 p-5">
+    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex items-start justify-between gap-2 border-b border-slate-100 p-5 dark:border-slate-800">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">{fullName(person)}</h2>
-          {person.birthName && <p className="text-sm text-slate-500">née {person.birthName}</p>}
-          {person.occupation && <p className="mt-1 text-sm text-slate-600">{person.occupation}</p>}
+          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">{fullName(person)}</h2>
+          {person.birthName && <p className="text-sm text-slate-500 dark:text-slate-400">née {person.birthName}</p>}
+          {person.occupation && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{person.occupation}</p>}
         </div>
-        <button type="button" onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer" title="Fermer">
+        <button type="button" onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer" title="Fermer">
           ✕
         </button>
       </div>
 
-      <div className="flex flex-col gap-6 p-5 text-sm text-slate-700">
+      <div className="flex flex-col gap-6 p-5 text-sm text-slate-700 dark:text-slate-300">
         {person.photo && <img src={person.photo} alt={fullName(person)} className="w-full rounded-lg object-cover" />}
 
         <Section title="Vie">
@@ -75,7 +75,7 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
             <EventLine label={female ? 'Née le' : 'Né le'} event={person.birth} />
             <EventLine label={female ? 'Décédée le' : 'Décédé le'} event={person.death} />
             {a !== null && (
-              <p className="text-slate-500">
+              <p className="text-slate-500 dark:text-slate-400">
                 {person.death ? `Décès à ${a} ans` : `${a} ans`}
               </p>
             )}
@@ -108,7 +108,7 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
               {partner && (
                 <div className="flex flex-wrap items-center gap-2">
                   <PersonLink person={partner} onSelect={onSelect} />
-                  {family.status && <span className="text-xs text-slate-500">{STATUS_LABEL[family.status]}</span>}
+                  {family.status && <span className="text-xs text-slate-500 dark:text-slate-400">{STATUS_LABEL[family.status]}</span>}
                 </div>
               )}
               <EventLine label="Mariage le" event={family.marriage} />
@@ -133,7 +133,7 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
           <button
             type="button"
             onClick={() => onRecenter(person.id)}
-            className="rounded-lg bg-amber-400 px-4 py-2 font-medium text-white hover:bg-amber-500 cursor-pointer"
+            className="rounded-lg bg-amber-400 px-4 py-2 font-medium text-white hover:bg-amber-500 dark:bg-amber-600 dark:hover:bg-amber-500 cursor-pointer"
           >
             Centrer l'arbre sur {person.firstName}
           </button>

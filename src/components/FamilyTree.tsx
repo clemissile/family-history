@@ -76,7 +76,7 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
   return (
     <div
       ref={viewportRef}
-      className="relative h-full w-full cursor-grab overflow-hidden bg-slate-50 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] active:cursor-grabbing"
+      className="relative h-full w-full cursor-grab overflow-hidden bg-slate-50 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-slate-950 dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] active:cursor-grabbing"
       onPointerDown={(e) => {
         drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }
         e.currentTarget.setPointerCapture(e.pointerId)
@@ -94,7 +94,7 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
         style={{ width, height, transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}
       >
         <svg className="absolute inset-0" width={width} height={height}>
-          <g transform={`translate(${PADDING}, ${PADDING})`} stroke="#94a3b8" strokeWidth={2}>
+          <g transform={`translate(${PADDING}, ${PADDING})`} className="stroke-slate-400 dark:stroke-slate-600" strokeWidth={2}>
             {tree.connectors.map(([x1, y1, x2, y2], i) => (
               <line key={i} x1={x1 * HALF_W} y1={y1 * HALF_H} x2={x2 * HALF_W} y2={y2 * HALF_H} />
             ))}
@@ -129,16 +129,16 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
       </div>
 
       <div
-        className="absolute right-4 bottom-4 flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow"
+        className="absolute right-4 bottom-4 flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-700 shadow dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
         onPointerDown={(e) => e.stopPropagation()}
       >
-        <button type="button" className="px-3 py-2 hover:bg-slate-100 cursor-pointer" onClick={() => zoomBy(1.2)} title="Zoom avant">
+        <button type="button" className="px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer" onClick={() => zoomBy(1.2)} title="Zoom avant">
           +
         </button>
-        <button type="button" className="border-y border-slate-200 px-3 py-2 hover:bg-slate-100 cursor-pointer" onClick={() => zoomBy(1 / 1.2)} title="Zoom arrière">
+        <button type="button" className="border-y border-slate-200 dark:border-slate-700 px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer" onClick={() => zoomBy(1 / 1.2)} title="Zoom arrière">
           −
         </button>
-        <button type="button" className="px-3 py-2 text-xs hover:bg-slate-100 cursor-pointer" onClick={fit} title="Ajuster à l'écran">
+        <button type="button" className="px-3 py-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer" onClick={fit} title="Ajuster à l'écran">
           ⤢
         </button>
       </div>

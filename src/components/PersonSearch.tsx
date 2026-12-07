@@ -27,10 +27,10 @@ export function PersonSearch({ onPick }: { onPick: (id: string) => void }) {
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
-        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+        className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:ring-amber-900"
       />
       {open && results.length > 0 && (
-        <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg">
+        <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-800">
           {results.map((p) => (
             <li key={p.id}>
               <button
@@ -40,10 +40,10 @@ export function PersonSearch({ onPick }: { onPick: (id: string) => void }) {
                   setQuery('')
                   setOpen(false)
                 }}
-                className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-slate-50 cursor-pointer"
+                className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-700 cursor-pointer"
               >
                 <span>{fullName(p)}</span>
-                <span className="text-xs text-slate-400">{lifespan(p)}</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">{lifespan(p)}</span>
               </button>
             </li>
           ))}
