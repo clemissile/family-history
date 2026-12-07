@@ -1,0 +1,17 @@
+# Protection par mot de passe (authentification HTTP Basic d'Apache)
+# Identifiant : famille — le mot de passe est stocké chiffré (bcrypt) dans .htpasswd
+#
+# ⚠️ AuthUserFile doit être un chemin ABSOLU sur le serveur : remplacez la ligne ci-dessous
+# par l'emplacement réel du fichier .htpasswd (copié à côté de ce fichier lors du build).
+# Pour le connaître, demandez à votre hébergeur ou placez temporairement un fichier PHP
+# contenant <?php echo __DIR__; ?> dans ce dossier.
+
+AuthType Basic
+AuthName "Arbre généalogique - accès réservé à la famille"
+AuthUserFile /home/olinalabfr/ganivet/.htpasswd
+Require valid-user
+
+# Ne jamais servir les fichiers .htaccess / .htpasswd
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>

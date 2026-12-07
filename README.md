@@ -8,6 +8,18 @@ yarn dev      # lancer en local (http://localhost:5173)
 yarn build    # build de production dans dist/
 ```
 
+## Déploiement (Apache) et mot de passe
+
+Le site est protégé par une authentification HTTP Basic (`public/.htaccess` + `public/.htpasswd`,
+copiés dans `dist/` au build). Identifiant : `famille`.
+
+1. `yarn build`, puis envoyez le contenu de `dist/` (fichiers cachés compris) sur le serveur.
+2. Dans `.htaccess`, remplacez `AuthUserFile /CHEMIN/ABSOLU/VERS/LE/SITE/.htpasswd` par le chemin
+   absolu réel du fichier `.htpasswd` sur le serveur (sinon Apache renvoie une erreur 500).
+3. Utilisez HTTPS : en HTTP simple, le mot de passe circule en clair.
+
+Changer le mot de passe : `htpasswd -nbB famille 'NouveauMotDePasse' > public/.htpasswd`
+
 ## Utilisation
 
 - **Glisser** pour déplacer l'arbre, **molette** ou boutons `+ / −` pour zoomer, `⤢` pour recadrer.
