@@ -185,16 +185,50 @@ export function siblingsOf(id: string): Person[] {
   return [...ids].map((c) => personsById.get(c)!).filter(Boolean)
 }
 
+/** Partie de l'arbre affichée autour de la personne centrée. */
+export type TreeScope = 'all' | 'ancestors' | 'descendants'
+
 /**
- * Restreint l'arbre centré sur `rootId` : ses frères et sœurs (y compris demi-frères/sœurs) sont
- * affichés seuls, sans leurs conjoints ni leurs enfants. La descendance de la racine reste complète.
- * Renvoie aussi les personnes ainsi « repliées », pour signaler qu'elles ont une famille non affichée.
+ * Restreint l'arbre centré sur `rootId` :
+ * - 'all' : ses frères et sœurs (y compris demi-frères/sœurs) sont affichés seuls, sans leurs conjoints ni
+ *   leurs enfants ; ascendance et descendance complètes ;
+ * - 'ancestors' : uniquement la personne et ses ascendants (ni conjoint, ni enfants, ni frères et sœurs) ;
+ * - 'descendants' : uniquement la personne, son ou ses conjoints et sa descendance.
+ * Renvoie aussi les personnes « repliées », pour signaler qu'elles ont une famille non affichée.
  */
-export function focusTreeNodes(nodes: Node[], rootId: string): { nodes: Node[]; collapsed: Set<string> } {
+export function focusTreeNodes(
+  nodes: Node[],
+  rootId: string,
+  scope: TreeScope = 'all',
+): { nodes: Node[]; collapsed: Set<string> } {
   const byId = new Map(nodes.map((n) => [n.id, n]))
   const root = byId.get(rootId)
   const collapsed = new Set<string>()
   if (!root) return { nodes, collapsed }
+
+  if (scope === 'descendants') {
+    // Sans parents, relatives-tree n'affiche que la personne, ses conjoints et leurs descendants
+    return { nodes: nodes.map((n) => (n.id === rootId ? { ...n, parents: [], siblings: [] } : n)), collapsed }
+  }
+
+  if (scope === 'ancestors') {
+    const parentIds = new Set(root.parents.map((r) => r.id))
+    return {
+      nodes: nodes.map((n) => {
+        if (n.id === rootId) return { ...n, children: [], spouses: [], siblings: [] }
+        // Les parents ne gardent que la personne centrée comme enfant, et l'autre parent comme conjoint
+        if (parentIds.has(n.id)) {
+          return {
+            ...n,
+            children: n.children.filter((r) => r.id === rootId),
+            spouses: n.spouses.filter((r) => parentIds.has(r.id)),
+          }
+        }
+        return n
+      }),
+      collapsed,
+    }
+  }
 
   const siblings = new Set<string>()
   for (const parent of root.parents) {

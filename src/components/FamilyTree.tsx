@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import calcTree from 'relatives-tree'
 import type { Node } from 'relatives-tree/lib/types'
-import { focusTreeNodes, personsById } from '../lib/family'
+import { focusTreeNodes, personsById, type TreeScope } from '../lib/family'
 import { PersonCard } from './PersonCard'
 
 // relatives-tree raisonne en « demi-cases » : une personne occupe 2×2 unités.
@@ -45,10 +45,11 @@ interface Props {
 }
 
 export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: Props) {
+  const [scope, setScope] = useState<TreeScope>('all')
   const { tree, collapsed } = useMemo(() => {
-    const focused = focusTreeNodes(nodes, rootId)
+    const focused = focusTreeNodes(nodes, rootId, scope)
     return { tree: calcTree(focused.nodes, { rootId }), collapsed: focused.collapsed }
-  }, [nodes, rootId])
+  }, [nodes, rootId, scope])
   const width = tree.canvas.width * HALF_W + PADDING * 2
   const height = tree.canvas.height * HALF_H + PADDING * 2
 
@@ -261,29 +262,87 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
       </div>
 
       <div
-        className="absolute right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-700 shadow sm:right-4 sm:bottom-4 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        className="absolute right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex flex-col gap-2 sm:right-4 sm:bottom-4"
         onPointerDown={(e) => e.stopPropagation()}
       >
-        <button type="button" className={controlClass} onClick={() => zoomBy(1.2)} title="Zoom avant" aria-label="Zoom avant">
-          +
-        </button>
-        <button
-          type="button"
-          className={`${controlClass} border-y border-slate-200 dark:border-slate-700`}
-          onClick={() => zoomBy(1 / 1.2)}
-          title="Zoom arrière"
-          aria-label="Zoom arrière"
-        >
-          −
-        </button>
-        <button type="button" className={`${controlClass} text-xs`} onClick={() => {
-            setSmooth(true)
-            fit()
-          }}
-          title="Recadrer" aria-label="Recadrer">
-          ⤢
-        </button>
+        {/* Partie de l'arbre affichée */}
+        <div role="radiogroup" aria-label="Partie de l'arbre affichée" className={controlGroupClass}>
+          {SCOPES.map((o, i) => (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={scope === o.value}
+              title={o.label}
+              aria-label={o.label}
+              onClick={() => setScope(o.value)}
+              className={[
+                controlClass,
+                i > 0 ? 'border-t border-slate-200 dark:border-slate-700' : '',
+                scope === o.value ? 'bg-amber-100 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/60 dark:text-amber-200 dark:hover:bg-amber-900/60' : '',
+              ].join(' ')}
+            >
+              <ScopeIcon scope={o.value} />
+            </button>
+          ))}
+        </div>
+
+        <div className={controlGroupClass}>
+          <button type="button" className={controlClass} onClick={() => zoomBy(1.2)} title="Zoom avant" aria-label="Zoom avant">
+            +
+          </button>
+          <button
+            type="button"
+            className={`${controlClass} border-y border-slate-200 dark:border-slate-700`}
+            onClick={() => zoomBy(1 / 1.2)}
+            title="Zoom arrière"
+            aria-label="Zoom arrière"
+          >
+            −
+          </button>
+          <button type="button" className={`${controlClass} text-xs`} onClick={() => {
+              setSmooth(true)
+              fit()
+            }}
+            title="Recadrer" aria-label="Recadrer">
+            ⤢
+          </button>
+        </div>
       </div>
     </div>
+  )
+}
+
+const SCOPES: { value: TreeScope; label: string }[] = [
+  { value: 'all', label: 'Tout afficher' },
+  { value: 'ancestors', label: 'Ascendance uniquement' },
+  { value: 'descendants', label: 'Descendance uniquement' },
+]
+
+const controlGroupClass =
+  'flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-700 shadow dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+
+/** Pictogrammes : personne centrée (point plein) et branches vers le haut et/ou le bas. */
+function ScopeIcon({ scope }: { scope: TreeScope }) {
+  const up = scope !== 'descendants'
+  const down = scope !== 'ancestors'
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+      {up && (
+        <>
+          <path d="M10 10V6M5 6h10M5 6V4.5M15 6V4.5" />
+          <circle cx="5" cy="3" r="1.6" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="3" r="1.6" fill="currentColor" stroke="none" />
+        </>
+      )}
+      {down && (
+        <>
+          <path d="M10 10v4M5 14h10M5 14v1.5M15 14v1.5" />
+          <circle cx="5" cy="17" r="1.6" fill="currentColor" stroke="none" />
+          <circle cx="15" cy="17" r="1.6" fill="currentColor" stroke="none" />
+        </>
+      )}
+      <circle cx="10" cy="10" r="2.6" fill="currentColor" stroke="none" />
+    </svg>
   )
 }
