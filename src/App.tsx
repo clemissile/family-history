@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { DocumentLibrary } from './components/DocumentLibrary'
+import { DocumentViewer } from './components/DocumentViewer'
 import { FamilyMap } from './components/FamilyMap'
 import { FamilyTree } from './components/FamilyTree'
 import { PersonDetails } from './components/PersonDetails'
@@ -6,16 +8,18 @@ import { PersonSearch } from './components/PersonSearch'
 import { ThemeToggle } from './components/ThemeToggle'
 import { ViewSwitch, type ViewMode } from './components/ViewSwitch'
 import { buildTreeNodes, fullName, persons, personsById, settings, validateData } from './lib/family'
+import { documents, validateDocuments } from './lib/documents'
 import { validatePlaces } from './lib/places'
 import { useTheme } from './lib/theme'
 
 export default function App() {
-  const errors = useMemo(() => [...validateData(), ...validatePlaces()], [])
+  const errors = useMemo(() => [...validateData(), ...validatePlaces(), ...validateDocuments()], [])
   const { theme, toggle: toggleTheme } = useTheme()
   const [view, setView] = useState<ViewMode>('tree')
   const nodes = useMemo(() => buildTreeNodes(), [])
   const [rootId, setRootId] = useState(personsById.has(settings.rootId) ? settings.rootId : persons[0]?.id)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [viewer, setViewer] = useState<{ docId: string; list: string[] } | null>(null)
 
   const selected = selectedId ? personsById.get(selectedId) : undefined
   const root = rootId ? personsById.get(rootId) : undefined
@@ -35,13 +39,20 @@ export default function App() {
     setView('map')
   }
 
+  const showDocuments = (id: string) => {
+    setSelectedId(id)
+    setView('documents')
+  }
+
+  const openDocument = (docId: string, list: string[]) => setViewer({ docId, list })
+
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       <header className="z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-6 sm:py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="hidden min-w-0 shrink sm:block">
           <h1 className="truncate text-base font-bold sm:text-lg">{settings.title}</h1>
           <p className="hidden truncate text-xs text-slate-500 sm:block dark:text-slate-400">
-            {persons.length} personnes
+            {persons.length} personnes · {documents.length} document{documents.length > 1 ? 's' : ''}
             {view === 'tree' && root && <> · centré sur {fullName(root)}</>}
           </p>
         </div>
@@ -65,7 +76,9 @@ export default function App() {
 
       <main className="flex min-h-0 flex-1">
         <div className="min-w-0 flex-1">
-          {view === 'map' ? (
+          {view === 'documents' ? (
+            <DocumentLibrary selectedId={selectedId} onOpen={openDocument} onClearPerson={() => setSelectedId(null)} />
+          ) : view === 'map' ? (
             <FamilyMap selectedId={selectedId} onSelect={setSelectedId} />
           ) : rootId ? (
             <FamilyTree nodes={nodes} rootId={rootId} selectedId={selectedId} onSelect={setSelectedId} onRecenter={recenter} />
@@ -87,11 +100,26 @@ export default function App() {
                 view={view}
                 onShowInTree={showInTree}
                 onShowOnMap={showOnMap}
+                onShowDocuments={showDocuments}
+                onOpenDocument={openDocument}
               />
             </div>
           </>
         )}
       </main>
+
+      {viewer && (
+        <DocumentViewer
+          docId={viewer.docId}
+          list={viewer.list}
+          onNavigate={(docId) => setViewer((v) => v && { ...v, docId })}
+          onClose={() => setViewer(null)}
+          onSelectPerson={(id) => {
+            setViewer(null)
+            setSelectedId(id)
+          }}
+        />
+      )}
     </div>
   )
 }

@@ -56,3 +56,27 @@ export interface PlaceEvent {
   /** 1 personne (naissance, décès) ou les partenaires (mariage) */
   personIds: string[]
 }
+
+export type DocumentType = 'photo' | 'birth' | 'marriage' | 'death' | 'letter' | 'military' | 'other'
+
+export interface FamilyDocument {
+  id: string
+  title: string
+  type: DocumentType
+  /** "AAAA", "AAAA-MM" ou "AAAA-MM-JJ" */
+  date?: string
+  place?: string
+  /** Fichier placé dans /public/documents (image ou PDF), ex: "/documents/acte-mariage.jpg" */
+  file: string
+  /** Vignette facultative (sinon le fichier lui-même pour les images) */
+  thumbnail?: string
+  /** Personnes concernées */
+  personIds: string[]
+  /** Union concernée (actes de mariage, photos de mariage…) */
+  familyId?: string
+  description?: string
+  /** Transcription du texte (lettres manuscrites, actes anciens…) */
+  transcription?: string
+  /** Provenance de l'original (archives départementales, album…) */
+  source?: string
+}

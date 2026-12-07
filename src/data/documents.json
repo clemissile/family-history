@@ -1,0 +1,15 @@
+[
+  {
+    "id": "d01",
+    "title": "Mariage de Jean et Monique",
+    "type": "photo",
+    "date": "1958-09-06",
+    "place": "Grenoble",
+    "file": "/documents/photo-mariage-jean-monique-1958.svg",
+    "personIds": ["p05", "p07"],
+    "familyId": "f03",
+    "description": "Photo prise sur le parvis de l'église à la sortie de la cérémonie. (Fausse photo d'exemple, à remplacer.)",
+    "transcription": "Au dos, à l'encre : « Jean & Monique — 6 septembre 1958 — Grenoble »",
+    "source": "Album de famille, boîte n°1"
+  }
+]

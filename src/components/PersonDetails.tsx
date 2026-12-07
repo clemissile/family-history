@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
+import { documentsOf } from '../lib/documents'
 import { age, formatDate, fullName, parentsOf, siblingsOf, unionsOf } from '../lib/family'
 import type { LifeEvent, Person } from '../types'
+import type { ViewMode } from './ViewSwitch'
+import { DocumentThumb } from './DocumentThumb'
 
 interface Props {
   person: Person
@@ -8,9 +11,11 @@ interface Props {
   onClose: () => void
   onSelect: (id: string) => void
   onRecenter: (id: string) => void
-  view: 'tree' | 'map'
+  view: ViewMode
   onShowInTree: (id: string) => void
   onShowOnMap: (id: string) => void
+  onShowDocuments: (id: string) => void
+  onOpenDocument: (docId: string, list: string[]) => void
 }
 
 const PRIMARY_BUTTON =
@@ -55,7 +60,19 @@ function EventLine({ label, event }: { label: string; event?: LifeEvent | null }
   )
 }
 
-export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter, view, onShowInTree, onShowOnMap }: Props) {
+export function PersonDetails({
+  person,
+  isRoot,
+  onClose,
+  onSelect,
+  onRecenter,
+  view,
+  onShowInTree,
+  onShowOnMap,
+  onShowDocuments,
+  onOpenDocument,
+}: Props) {
+  const docs = documentsOf(person.id)
   const parents = parentsOf(person.id)
   const siblings = siblingsOf(person.id)
   const unions = unionsOf(person.id)
@@ -135,6 +152,29 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter, v
           </Section>
         ))}
 
+        {docs.length > 0 && (
+          <Section title={`Documents (${docs.length})`}>
+            <div className="grid grid-cols-3 gap-2">
+              {docs.slice(0, 6).map((d) => (
+                <button
+                  key={d.id}
+                  type="button"
+                  title={d.title}
+                  onClick={() => onOpenDocument(d.id, docs.map((x) => x.id))}
+                  className="aspect-square cursor-pointer overflow-hidden rounded-lg border border-slate-200 transition hover:opacity-80 dark:border-slate-700"
+                >
+                  <DocumentThumb doc={d} className="h-full w-full" />
+                </button>
+              ))}
+            </div>
+            {docs.length > 6 && (
+              <button type="button" onClick={() => onShowDocuments(person.id)} className="mt-2 cursor-pointer text-xs text-amber-600 hover:underline dark:text-amber-400">
+                Voir les {docs.length} documents →
+              </button>
+            )}
+          </Section>
+        )}
+
         {person.notes && (
           <Section title="Notes">
             <p className="whitespace-pre-line">{person.notes}</p>
@@ -147,14 +187,19 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter, v
               Centrer l'arbre sur {person.firstName}
             </button>
           )}
-          {view === 'map' && (
+          {view !== 'tree' && (
             <button type="button" onClick={() => onShowInTree(person.id)} className={PRIMARY_BUTTON}>
               🌳 Voir {person.firstName} dans l'arbre
             </button>
           )}
-          {view === 'tree' && (
+          {view !== 'map' && (
             <button type="button" onClick={() => onShowOnMap(person.id)} className={SECONDARY_BUTTON}>
               🗺️ Voir ses lieux sur la carte
+            </button>
+          )}
+          {view !== 'documents' && docs.length > 0 && (
+            <button type="button" onClick={() => onShowDocuments(person.id)} className={SECONDARY_BUTTON}>
+              📚 Voir ses documents
             </button>
           )}
         </div>

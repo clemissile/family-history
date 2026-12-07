@@ -1,8 +1,9 @@
-export type ViewMode = 'tree' | 'map'
+export type ViewMode = 'tree' | 'map' | 'documents'
 
 const OPTIONS: { value: ViewMode; icon: string; label: string }[] = [
   { value: 'tree', icon: '🌳', label: 'Arbre' },
   { value: 'map', icon: '🗺️', label: 'Carte' },
+  { value: 'documents', icon: '📚', label: 'Documents' },
 ]
 
 export function ViewSwitch({ value, onChange }: { value: ViewMode; onChange: (v: ViewMode) => void }) {
@@ -26,7 +27,7 @@ export function ViewSwitch({ value, onChange }: { value: ViewMode; onChange: (v:
             ].join(' ')}
           >
             <span>{o.icon}</span>
-            <span className="hidden sm:inline">{o.label}</span>
+            <span className="hidden lg:inline">{o.label}</span>
           </button>
         )
       })}
