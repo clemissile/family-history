@@ -143,7 +143,8 @@ export function year(event?: LifeEvent | null): string {
 
 export function lifespan(p: Person): string {
   const b = year(p.birth)
-  if (!p.death) return b === '?' ? '' : `né${p.gender === 'female' ? 'e' : ''} en ${b}`
+  // Sans date de naissance : « ? » (ou « ? – 1978 » si le décès est daté)
+  if (!p.death) return b === '?' ? '?' : `né${p.gender === 'female' ? 'e' : ''} en ${b}`
   return `${b} – ${year(p.death)}`
 }
 
