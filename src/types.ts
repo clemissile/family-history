@@ -38,6 +38,8 @@ export interface Settings {
   title: string
   /** Personne affichée au centre de l'arbre au démarrage */
   rootId: string
+  /** Paragraphes de la page « À propos » */
+  about?: string[]
 }
 
 /** Coordonnées d'un lieu, référencé par son nom exact dans persons.json / families.json */

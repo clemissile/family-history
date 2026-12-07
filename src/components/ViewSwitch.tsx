@@ -1,6 +1,7 @@
-export type ViewMode = 'tree' | 'map' | 'documents'
+/** 'about' n'a pas d'onglet : on y accède par le bouton ⓘ de l'en-tête */
+export type ViewMode = 'tree' | 'map' | 'documents' | 'about'
 
-const OPTIONS: { value: ViewMode; icon: string; label: string }[] = [
+const OPTIONS: { value: Exclude<ViewMode, 'about'>; icon: string; label: string }[] = [
   { value: 'tree', icon: '🌳', label: 'Arbre' },
   { value: 'map', icon: '🗺️', label: 'Carte' },
   { value: 'documents', icon: '📚', label: 'Documents' },

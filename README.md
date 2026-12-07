@@ -44,6 +44,10 @@ Les erreurs de cohérence (identifiant inconnu, doublon…) s'affichent dans un 
 
 `rootId` : personne au centre de l'arbre à l'ouverture (vous, typiquement).
 
+`about` (facultatif) : liste de paragraphes affichés dans la page **À propos** (bouton ⓘ de l'en-tête).
+Cette page indique aussi la date de dernière mise à jour des données, calculée automatiquement : date du
+dernier commit touchant `src/data/`, ou date de modification des fichiers s'il y a des changements non commités.
+
 ### `persons.json` — une entrée par personne
 
 ```json

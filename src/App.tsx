@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { AboutPage } from './components/AboutPage'
 import { DocumentLibrary } from './components/DocumentLibrary'
 import { DocumentViewer } from './components/DocumentViewer'
 import { FamilyMap } from './components/FamilyMap'
@@ -58,7 +59,22 @@ export default function App() {
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
           <ViewSwitch value={view} onChange={setView} />
-          <PersonSearch onPick={view === 'tree' ? recenter : setSelectedId} />
+          <PersonSearch onPick={view === 'tree' ? recenter : view === 'about' ? showInTree : setSelectedId} />
+          <button
+            type="button"
+            onClick={() => setView('about')}
+            title="À propos"
+            aria-label="À propos"
+            aria-pressed={view === 'about'}
+            className={[
+              'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border text-base font-semibold',
+              view === 'about'
+                ? 'border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-600 dark:bg-amber-950 dark:text-amber-300'
+                : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+            ].join(' ')}
+          >
+            i
+          </button>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
@@ -76,7 +92,9 @@ export default function App() {
 
       <main className="flex min-h-0 flex-1">
         <div className="min-w-0 flex-1">
-          {view === 'documents' ? (
+          {view === 'about' ? (
+            <AboutPage />
+          ) : view === 'documents' ? (
             <DocumentLibrary selectedId={selectedId} onOpen={openDocument} onClearPerson={() => setSelectedId(null)} />
           ) : view === 'map' ? (
             <FamilyMap selectedId={selectedId} onSelect={setSelectedId} />

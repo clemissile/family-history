@@ -1,4 +1,11 @@
 {
   "title": "Famille Ganivet",
-  "rootId": "p01"
+  "rootId": "p01",
+  "about": [
+    "Ce site rassemble l'arbre généalogique de notre famille : les personnes, les unions, les lieux où elles ont vécu et les documents qui en gardent la trace.",
+    "Grâce à l'immense travail de Michel Ganivet, les informations ont été réunies à partir des souvenirs familiaux, des actes d'état civil et des registres paroissiaux consultés aux archives départementales, ainsi que des photos et papiers conservés dans la famille.",
+    "Les dates inconnues sont indiquées par un « ? ». Conformément à l'usage en généalogie, les femmes mariées apparaissent sous leur nom de naissance, suivi de leur nom d'épouse.",
+    "Ce travail est en cours et forcément incomplet : n'hésitez pas à signaler une erreur, un oubli, ou à partager un document ou une photo.",
+    "Site réalisé par Clément Ganivet - ganivetclement@protonmail.com"
+  ]
 }
