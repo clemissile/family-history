@@ -233,18 +233,17 @@ export function FamilyTree({ nodes, rootId, selectedId, onSelect, onRecenter }: 
 
         {tree.nodes.map((node) => {
           const person = personsById.get(node.id)
+          const style = {
+            left: PADDING + node.left * HALF_W + GAP / 2,
+            top: PADDING + node.top * HALF_H + GAP / 2,
+            width: NODE_WIDTH - GAP,
+            height: NODE_HEIGHT - GAP,
+          }
+          // Les conjoints non renseignés (cf. buildTreeNodes) ne sont pas affichés : seul le trait
+          // reliant le parent connu à ses enfants reste visible
           if (!person) return null
           return (
-            <div
-              key={node.id}
-              className="absolute"
-              style={{
-                left: PADDING + node.left * HALF_W + GAP / 2,
-                top: PADDING + node.top * HALF_H + GAP / 2,
-                width: NODE_WIDTH - GAP,
-                height: NODE_HEIGHT - GAP,
-              }}
-            >
+            <div key={node.id} className="absolute" style={style}>
               <PersonCard
                 person={person}
                 isRoot={node.id === rootId}

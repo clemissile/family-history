@@ -24,8 +24,20 @@ export function validateData(): string[] {
       errors.push(`${p.id} : "gender" doit valoir "male" ou "female"`)
     }
   }
+  const DATE_RE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/
+  const checkDate = (where: string, date?: string) => {
+    if (date && !DATE_RE.test(date)) errors.push(`${where} : date invalide "${date}" (format AAAA, AAAA-MM ou AAAA-MM-JJ)`)
+  }
+  for (const p of persons) {
+    checkDate(`${p.id} (naissance)`, p.birth?.date)
+    checkDate(`${p.id} (décès)`, p.death?.date)
+  }
+  const familySeen = new Set<string>()
   const childOf = new Map<string, string>()
   for (const f of families) {
+    if (familySeen.has(f.id)) errors.push(`Identifiant de famille en double : ${f.id}`)
+    familySeen.add(f.id)
+    checkDate(`Famille ${f.id} (mariage)`, f.marriage?.date)
     if (f.partners.length < 1 || f.partners.length > 2) {
       errors.push(`Famille ${f.id} : 1 ou 2 partenaires attendus`)
     }
@@ -48,19 +60,36 @@ function pushUnique(list: Relation[], rel: Relation) {
   if (!list.some((r) => r.id === rel.id)) list.push(rel)
 }
 
+/** Préfixe des conjoints « inconnus » générés pour la mise en page (ils n'existent pas dans persons.json). */
+export const UNKNOWN_PARTNER_PREFIX = 'unknown:'
+
+export const isUnknownPartner = (id: string) => id.startsWith(UNKNOWN_PARTNER_PREFIX)
+
+const emptyRels = () => ({ parents: [] as Relation[], children: [] as Relation[], siblings: [] as Relation[], spouses: [] as Relation[] })
+
 /** Convertit nos fichiers JSON au format attendu par la librairie de mise en page relatives-tree. */
 export function buildTreeNodes(): Node[] {
-  const rels = new Map(
-    persons.map((p) => [
-      p.id,
-      { parents: [] as Relation[], children: [] as Relation[], siblings: [] as Relation[], spouses: [] as Relation[] },
-    ]),
-  )
+  const rels = new Map(persons.map((p) => [p.id, emptyRels()]))
+  const genders = new Map(persons.map((p) => [p.id, p.gender as Node['gender']]))
 
-  for (const f of families) {
+  const unionCount = new Map<string, number>()
+  for (const f of families) for (const p of f.partners) unionCount.set(p, (unionCount.get(p) ?? 0) + 1)
+
+  families.forEach((f, index) => {
     const partners = f.partners.filter((id) => rels.has(id))
     const children = f.children.filter((id) => rels.has(id))
     const spouseType: RelType = (f.status === 'divorced' ? 'divorced' : 'married') as RelType
+
+    // relatives-tree n'affiche sous un couple que les enfants communs aux deux conjoints, et place les
+    // enfants des autres unions sous les ex-conjoints. Si l'autre parent n'est pas renseigné alors que le
+    // parent connu a d'autres unions, ces enfants disparaîtraient : on crée un conjoint « inconnu » virtuel,
+    // qui réserve la place dans la mise en page mais n'est pas dessiné (seul le trait vers les enfants reste).
+    if (partners.length === 1 && children.length > 0 && (unionCount.get(partners[0]) ?? 0) > 1) {
+      const unknownId = `${UNKNOWN_PARTNER_PREFIX}${f.id}:${index}`
+      rels.set(unknownId, emptyRels())
+      genders.set(unknownId, (genders.get(partners[0]) === 'male' ? 'female' : 'male') as Node['gender'])
+      partners.push(unknownId)
+    }
 
     if (partners.length === 2) {
       const [a, b] = partners
@@ -73,7 +102,7 @@ export function buildTreeNodes(): Node[] {
         pushUnique(rels.get(p)!.children, { id: c, type: 'blood' as RelType })
       }
     }
-  }
+  })
 
   // Frères et sœurs : partagent au moins un parent (demi-frère/sœur si un seul en commun)
   for (const p of persons) {
@@ -90,7 +119,7 @@ export function buildTreeNodes(): Node[] {
     }
   }
 
-  return persons.map((p) => ({ id: p.id, gender: p.gender as Node['gender'], ...rels.get(p.id)! }))
+  return [...rels].map(([id, r]) => ({ id, gender: genders.get(id)!, ...r }))
 }
 
 export function fullName(p: Person): string {
