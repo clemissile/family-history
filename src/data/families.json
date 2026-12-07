@@ -1,0 +1,10 @@
+[
+  { "id": "f01", "partners": ["p01", "p02"], "status": "married", "marriage": { "date": "1930-06-14", "place": "Lyon" }, "children": ["p05", "p06"] },
+  { "id": "f02", "partners": ["p03", "p04"], "status": "married", "marriage": { "date": "1933", "place": "Grenoble" }, "children": ["p07"] },
+  { "id": "f03", "partners": ["p05", "p07"], "status": "married", "marriage": { "date": "1958-09-06", "place": "Grenoble" }, "children": ["p09", "p10"] },
+  { "id": "f04", "partners": ["p08", "p06"], "status": "married", "marriage": { "date": "1957-05-18", "place": "Paris" }, "children": ["p11"] },
+  { "id": "f05", "partners": ["p09", "p12"], "status": "divorced", "marriage": { "date": "1986-07-12", "place": "Lyon" }, "children": ["p14", "p15"] },
+  { "id": "f06", "partners": ["p09", "p13"], "status": "married", "marriage": { "date": "1999-06-26", "place": "Annecy" }, "children": ["p16"] },
+  { "id": "f07", "partners": ["p17", "p10"], "status": "married", "marriage": { "date": "1990-09-15", "place": "Marseille" }, "children": ["p18"] },
+  { "id": "f08", "partners": ["p14", "p19"], "status": "married", "marriage": { "date": "2017-08-19", "place": "Nantes" }, "children": ["p20", "p21"] }
+]

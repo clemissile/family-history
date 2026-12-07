@@ -1,0 +1,156 @@
+import type { Node } from 'relatives-tree/lib/types'
+import familiesJson from '../data/families.json'
+import personsJson from '../data/persons.json'
+import settingsJson from '../data/settings.json'
+import type { Family, LifeEvent, Person, Settings } from '../types'
+
+export const persons = personsJson as Person[]
+export const families = familiesJson as Family[]
+export const settings = settingsJson as Settings
+
+export const personsById = new Map(persons.map((p) => [p.id, p]))
+
+type RelType = Node['spouses'][number]['type']
+type Relation = { id: string; type: RelType }
+
+/** Vérifie la cohérence des fichiers JSON et renvoie la liste des problèmes détectés. */
+export function validateData(): string[] {
+  const errors: string[] = []
+  const seen = new Set<string>()
+  for (const p of persons) {
+    if (seen.has(p.id)) errors.push(`Identifiant de personne en double : ${p.id}`)
+    seen.add(p.id)
+    if (p.gender !== 'male' && p.gender !== 'female') {
+      errors.push(`${p.id} : "gender" doit valoir "male" ou "female"`)
+    }
+  }
+  const childOf = new Map<string, string>()
+  for (const f of families) {
+    if (f.partners.length < 1 || f.partners.length > 2) {
+      errors.push(`Famille ${f.id} : 1 ou 2 partenaires attendus`)
+    }
+    for (const id of [...f.partners, ...f.children]) {
+      if (!personsById.has(id)) errors.push(`Famille ${f.id} : personne inconnue "${id}"`)
+    }
+    for (const c of f.children) {
+      const other = childOf.get(c)
+      if (other) errors.push(`${c} est enfant de deux familles (${other} et ${f.id})`)
+      childOf.set(c, f.id)
+    }
+  }
+  if (!personsById.has(settings.rootId)) {
+    errors.push(`settings.json : rootId "${settings.rootId}" introuvable`)
+  }
+  return errors
+}
+
+function pushUnique(list: Relation[], rel: Relation) {
+  if (!list.some((r) => r.id === rel.id)) list.push(rel)
+}
+
+/** Convertit nos fichiers JSON au format attendu par la librairie de mise en page relatives-tree. */
+export function buildTreeNodes(): Node[] {
+  const rels = new Map(
+    persons.map((p) => [
+      p.id,
+      { parents: [] as Relation[], children: [] as Relation[], siblings: [] as Relation[], spouses: [] as Relation[] },
+    ]),
+  )
+
+  for (const f of families) {
+    const partners = f.partners.filter((id) => rels.has(id))
+    const children = f.children.filter((id) => rels.has(id))
+    const spouseType: RelType = (f.status === 'divorced' ? 'divorced' : 'married') as RelType
+
+    if (partners.length === 2) {
+      const [a, b] = partners
+      pushUnique(rels.get(a)!.spouses, { id: b, type: spouseType })
+      pushUnique(rels.get(b)!.spouses, { id: a, type: spouseType })
+    }
+    for (const c of children) {
+      for (const p of partners) {
+        pushUnique(rels.get(c)!.parents, { id: p, type: 'blood' as RelType })
+        pushUnique(rels.get(p)!.children, { id: c, type: 'blood' as RelType })
+      }
+    }
+  }
+
+  // Frères et sœurs : partagent au moins un parent (demi-frère/sœur si un seul en commun)
+  for (const p of persons) {
+    const mine = rels.get(p.id)!
+    const myParents = new Set(mine.parents.map((r) => r.id))
+    if (myParents.size === 0) continue
+    for (const other of persons) {
+      if (other.id === p.id) continue
+      const theirParents = rels.get(other.id)!.parents.map((r) => r.id)
+      const common = theirParents.filter((id) => myParents.has(id)).length
+      if (common === 0) continue
+      const full = common === myParents.size && common === theirParents.length
+      pushUnique(mine.siblings, { id: other.id, type: (full ? 'blood' : 'half') as RelType })
+    }
+  }
+
+  return persons.map((p) => ({ id: p.id, gender: p.gender as Node['gender'], ...rels.get(p.id)! }))
+}
+
+export function fullName(p: Person): string {
+  return `${p.firstName} ${p.lastName}`
+}
+
+const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+
+/** Formate "AAAA", "AAAA-MM" ou "AAAA-MM-JJ" en français. */
+export function formatDate(date?: string): string {
+  if (!date) return ''
+  const [y, m, d] = date.split('-')
+  if (!m) return y
+  const month = MONTHS[Number(m) - 1] ?? m
+  return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`
+}
+
+export function year(event?: LifeEvent | null): string {
+  return event?.date?.slice(0, 4) ?? '?'
+}
+
+export function lifespan(p: Person): string {
+  const b = year(p.birth)
+  if (!p.death) return b === '?' ? '' : `né${p.gender === 'female' ? 'e' : ''} en ${b}`
+  return `${b} – ${year(p.death)}`
+}
+
+export function age(p: Person): number | null {
+  const b = p.birth?.date
+  if (!b) return null
+  const end = p.death ? p.death.date : new Date().toISOString().slice(0, 10)
+  if (!end) return null
+  const [by, bm = '01', bd = '01'] = b.split('-')
+  const [ey, em = '12', ed = '31'] = end.split('-')
+  let a = Number(ey) - Number(by)
+  if (Number(em) < Number(bm) || (em === bm && Number(ed) < Number(bd))) a--
+  return a
+}
+
+export function parentsOf(id: string): Person[] {
+  const f = families.find((f) => f.children.includes(id))
+  return f ? f.partners.map((pid) => personsById.get(pid)).filter((p): p is Person => !!p) : []
+}
+
+export function unionsOf(id: string): { family: Family; partner?: Person; children: Person[] }[] {
+  return families
+    .filter((f) => f.partners.includes(id))
+    .map((family) => ({
+      family,
+      partner: personsById.get(family.partners.find((pid) => pid !== id) ?? ''),
+      children: family.children.map((c) => personsById.get(c)).filter((p): p is Person => !!p),
+    }))
+}
+
+export function siblingsOf(id: string): Person[] {
+  const parentIds = new Set(parentsOf(id).map((p) => p.id))
+  if (parentIds.size === 0) return []
+  const ids = new Set<string>()
+  for (const f of families) {
+    if (f.partners.some((p) => parentIds.has(p))) f.children.forEach((c) => c !== id && ids.add(c))
+  }
+  return [...ids].map((c) => personsById.get(c)!).filter(Boolean)
+}

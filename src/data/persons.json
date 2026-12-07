@@ -1,0 +1,23 @@
+[
+  { "id": "p01", "firstName": "Henri", "lastName": "Martin", "gender": "male", "birth": { "date": "1905-03-12", "place": "Lyon" }, "death": { "date": "1978-11-02", "place": "Lyon" }, "occupation": "Menuisier", "notes": "" },
+  { "id": "p02", "firstName": "Louise", "lastName": "Martin", "birthName": "Bernard", "gender": "female", "birth": { "date": "1908-07-21", "place": "Villeurbanne" }, "death": { "date": "1990-01-15", "place": "Lyon" }, "occupation": "Couturière", "notes": "" },
+  { "id": "p03", "firstName": "Marcel", "lastName": "Dubois", "gender": "male", "birth": { "date": "1910", "place": "Grenoble" }, "death": { "date": "1985-06", "place": "Grenoble" }, "occupation": "Cheminot", "notes": "" },
+  { "id": "p04", "firstName": "Germaine", "lastName": "Dubois", "birthName": "Petit", "gender": "female", "birth": { "date": "1912-02-08", "place": "Chambéry" }, "death": { "date": "2001-09-30", "place": "Grenoble" }, "occupation": "", "notes": "" },
+  { "id": "p05", "firstName": "Jean", "lastName": "Martin", "gender": "male", "birth": { "date": "1932-05-04", "place": "Lyon" }, "death": { "date": "2010-12-19", "place": "Annecy" }, "occupation": "Instituteur", "notes": "" },
+  { "id": "p06", "firstName": "Simone", "lastName": "Lefèvre", "birthName": "Martin", "gender": "female", "birth": { "date": "1936-10-17", "place": "Lyon" }, "death": { "date": "2020-04-03", "place": "Paris" }, "occupation": "Infirmière", "notes": "" },
+  { "id": "p07", "firstName": "Monique", "lastName": "Martin", "birthName": "Dubois", "gender": "female", "birth": { "date": "1935-08-25", "place": "Grenoble" }, "death": { "date": "2018-03-11", "place": "Annecy" }, "occupation": "Secrétaire", "notes": "" },
+  { "id": "p08", "firstName": "André", "lastName": "Lefèvre", "gender": "male", "birth": { "date": "1930-01-30", "place": "Paris" }, "death": { "date": "1999-07-07", "place": "Paris" }, "occupation": "Ingénieur", "notes": "" },
+  { "id": "p09", "firstName": "Pierre", "lastName": "Martin", "gender": "male", "birth": { "date": "1960-06-14", "place": "Annecy" }, "death": null, "occupation": "Médecin", "notes": "" },
+  { "id": "p10", "firstName": "Catherine", "lastName": "Roux", "birthName": "Martin", "gender": "female", "birth": { "date": "1963-09-02", "place": "Annecy" }, "death": null, "occupation": "Avocate", "notes": "" },
+  { "id": "p11", "firstName": "Michel", "lastName": "Lefèvre", "gender": "male", "birth": { "date": "1958-12-24", "place": "Paris" }, "death": null, "occupation": "Journaliste", "notes": "" },
+  { "id": "p12", "firstName": "Isabelle", "lastName": "Moreau", "gender": "female", "birth": { "date": "1962-04-09", "place": "Lyon" }, "death": null, "occupation": "Pharmacienne", "notes": "" },
+  { "id": "p13", "firstName": "Nathalie", "lastName": "Martin", "birthName": "Girard", "gender": "female", "birth": { "date": "1965-11-27", "place": "Genève" }, "death": null, "occupation": "Architecte", "notes": "" },
+  { "id": "p14", "firstName": "Thomas", "lastName": "Martin", "gender": "male", "birth": { "date": "1988-02-18", "place": "Lyon" }, "death": null, "occupation": "Développeur", "notes": "" },
+  { "id": "p15", "firstName": "Julie", "lastName": "Martin", "gender": "female", "birth": { "date": "1991-07-05", "place": "Lyon" }, "death": null, "occupation": "Professeure", "notes": "" },
+  { "id": "p16", "firstName": "Lucas", "lastName": "Martin", "gender": "male", "birth": { "date": "2001-03-22", "place": "Annecy" }, "death": null, "occupation": "Étudiant", "notes": "" },
+  { "id": "p17", "firstName": "François", "lastName": "Roux", "gender": "male", "birth": { "date": "1961-05-16", "place": "Marseille" }, "death": null, "occupation": "Comptable", "notes": "" },
+  { "id": "p18", "firstName": "Camille", "lastName": "Roux", "gender": "female", "birth": { "date": "1993-10-10", "place": "Marseille" }, "death": null, "occupation": "Graphiste", "notes": "" },
+  { "id": "p19", "firstName": "Sarah", "lastName": "Martin", "birthName": "Lambert", "gender": "female", "birth": { "date": "1990-12-01", "place": "Nantes" }, "death": null, "occupation": "Chercheuse", "notes": "" },
+  { "id": "p20", "firstName": "Léa", "lastName": "Martin", "gender": "female", "birth": { "date": "2019-04-14", "place": "Lyon" }, "death": null, "occupation": "", "notes": "" },
+  { "id": "p21", "firstName": "Hugo", "lastName": "Martin", "gender": "male", "birth": { "date": "2022-08-30", "place": "Lyon" }, "death": null, "occupation": "", "notes": "" }
+]
