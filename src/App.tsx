@@ -20,22 +20,22 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen flex-col bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
-      <header className="z-10 flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div>
-          <h1 className="text-lg font-bold">{settings.title}</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+    <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+      <header className="z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-6 sm:py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0 shrink">
+          <h1 className="truncate text-base font-bold sm:text-lg">{settings.title}</h1>
+          <p className="hidden truncate text-xs text-slate-500 sm:block dark:text-slate-400">
             {persons.length} personnes{root && <> · centré sur {fullName(root)}</>}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
           <PersonSearch onPick={recenter} />
           <ThemeToggle />
         </div>
       </header>
 
       {errors.length > 0 && (
-        <div className="border-b border-red-200 bg-red-50 px-6 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+        <div className="max-h-40 overflow-y-auto border-b border-red-200 bg-red-50 px-3 py-2 sm:px-6 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
           <strong>Problèmes dans les fichiers JSON :</strong>
           <ul className="list-disc pl-5">
             {errors.map((e) => (
@@ -54,15 +54,19 @@ export default function App() {
           )}
         </div>
         {selected && (
-          <div className="w-96 shrink-0">
-            <PersonDetails
-              person={selected}
-              isRoot={selected.id === rootId}
-              onClose={() => setSelectedId(null)}
-              onSelect={setSelectedId}
-              onRecenter={recenter}
-            />
-          </div>
+          <>
+            {/* Mobile : feuille en bas de l'écran avec fond assombri ; desktop : panneau latéral */}
+            <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setSelectedId(null)} aria-hidden />
+            <div className="fixed inset-x-0 bottom-0 z-40 h-[min(75dvh,40rem)] overflow-hidden rounded-t-2xl shadow-2xl md:static md:z-auto md:h-auto md:w-80 md:shrink-0 md:rounded-none md:shadow-none lg:w-96">
+              <PersonDetails
+                person={selected}
+                isRoot={selected.id === rootId}
+                onClose={() => setSelectedId(null)}
+                onSelect={setSelectedId}
+                onRecenter={recenter}
+              />
+            </div>
+          </>
         )}
       </main>
     </div>

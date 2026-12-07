@@ -19,7 +19,6 @@ export function PersonCard({ person, isRoot, isSelected, hasSubTree, onSelect, o
       <button
         type="button"
         onClick={onSelect}
-        onPointerDown={(e) => e.stopPropagation()}
         className={[
           'flex h-full w-full flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 text-center shadow-sm transition',
           'hover:-translate-y-0.5 hover:shadow-md cursor-pointer',
@@ -54,9 +53,9 @@ export function PersonCard({ person, isRoot, isSelected, hasSubTree, onSelect, o
         <button
           type="button"
           title="Afficher l'arbre de cette personne"
+          aria-label="Afficher l'arbre de cette personne"
           onClick={onRecenter}
-          onPointerDown={(e) => e.stopPropagation()}
-          className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-xs font-bold text-white shadow hover:bg-amber-500 cursor-pointer"
+          className="absolute -top-2.5 -right-2.5 flex h-8 w-8 sm:-top-2 sm:-right-2 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-amber-400 text-xs font-bold text-white shadow hover:bg-amber-500 cursor-pointer"
         >
           ↗
         </button>

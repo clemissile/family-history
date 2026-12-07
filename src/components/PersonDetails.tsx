@@ -55,19 +55,23 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
   const female = person.gender === 'female'
 
   return (
-    <aside className="flex h-full w-full flex-col overflow-y-auto border-l border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 p-5 dark:border-slate-800">
-        <div>
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100">{fullName(person)}</h2>
+    <aside className="flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-white md:border-l md:border-slate-200 dark:bg-slate-900 dark:md:border-slate-800">
+      {/* Poignée visuelle de la feuille sur mobile */}
+      <div className="flex justify-center pt-2 md:hidden">
+        <div className="h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-700" />
+      </div>
+      <div className="flex items-start justify-between gap-2 sticky top-0 z-10 border-b border-slate-100 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">{fullName(person)}</h2>
           {person.birthName && <p className="text-sm text-slate-500 dark:text-slate-400">née {person.birthName}</p>}
           {person.occupation && <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{person.occupation}</p>}
         </div>
-        <button type="button" onClick={onClose} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer" title="Fermer">
+        <button type="button" onClick={onClose} className="-m-1 flex h-9 w-9 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer" title="Fermer" aria-label="Fermer">
           ✕
         </button>
       </div>
 
-      <div className="flex flex-col gap-6 p-5 text-sm text-slate-700 dark:text-slate-300">
+      <div className="flex flex-col gap-6 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-sm sm:p-5 text-slate-700 dark:text-slate-300">
         {person.photo && <img src={person.photo} alt={fullName(person)} className="w-full rounded-lg object-cover" />}
 
         <Section title="Vie">
