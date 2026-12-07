@@ -39,3 +39,20 @@ export interface Settings {
   /** Personne affichée au centre de l'arbre au démarrage */
   rootId: string
 }
+
+/** Coordonnées d'un lieu, référencé par son nom exact dans persons.json / families.json */
+export interface Place {
+  lat: number
+  lng: number
+  country?: string
+}
+
+export type PlaceEventType = 'birth' | 'death' | 'marriage'
+
+export interface PlaceEvent {
+  type: PlaceEventType
+  place: string
+  date?: string
+  /** 1 personne (naissance, décès) ou les partenaires (mariage) */
+  personIds: string[]
+}

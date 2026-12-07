@@ -21,3 +21,46 @@ html.dark {
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+/* --- Carte (Leaflet) --- */
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-content {
+  margin: 0.75rem 1rem;
+  color: #1e293b; /* slate-800 */
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background: #0f172a; /* slate-900 */
+  box-shadow: 0 0 0 1px #334155; /* slate-700 */
+}
+
+.dark .leaflet-popup-content {
+  color: #e2e8f0; /* slate-200 */
+}
+
+.dark .leaflet-container a.leaflet-popup-close-button {
+  color: #94a3b8;
+}
+
+/* Thème sombre de la carte : inversion des tuiles claires d'OpenStreetMap */
+.dark .map-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85) saturate(0.6);
+}
+
+/* Sélecteurs renforcés : le CSS de Leaflet est chargé après index.css */
+.dark .leaflet-container .leaflet-control-attribution {
+  background: rgb(15 23 42 / 0.8);
+  color: #94a3b8;
+}
+
+.dark .leaflet-container .leaflet-control-attribution a {
+  color: #cbd5e1;
+}

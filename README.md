@@ -14,10 +14,19 @@ yarn build    # build de production dans dist/
 - **Cliquer** sur une personne ouvre sa fiche (parents, fratrie, unions, enfants).
 - Le badge **↗** indique qu'une personne a d'autres proches non affichés : il recentre l'arbre sur elle.
 - La recherche en haut à droite recentre l'arbre sur la personne choisie.
+- Le bouton 🌳 / 🗺️ bascule entre l'**arbre** et la **carte**.
+
+### Mode carte
+
+- Chaque pastille est un lieu ; le nombre indique combien d'événements (naissances, mariages, décès) s'y sont produits.
+- Cliquer une pastille liste les événements et les personnes concernées ; cliquer un nom ouvre sa fiche.
+- Quand une personne est sélectionnée, ses lieux sont mis en évidence et son parcours de vie est tracé en pointillés.
+- Le panneau « Filtres » permet de choisir les types d'événements et une période.
+- Fonds de carte © OpenStreetMap / CARTO (chargés depuis Internet).
 
 ## Les données (`src/data/`)
 
-Toutes les données sont dans trois fichiers JSON. Les modifications sont rechargées à chaud.
+Toutes les données sont dans quatre fichiers JSON. Les modifications sont rechargées à chaud.
 Les erreurs de cohérence (identifiant inconnu, doublon…) s'affichent dans un bandeau rouge.
 
 ### `settings.json`
@@ -68,3 +77,15 @@ Les erreurs de cohérence (identifiant inconnu, doublon…) s'affichent dans un 
 - `children` : enfants du couple. Une personne ne peut être enfant que d'une seule famille.
 - Les remariages se font avec plusieurs familles partageant un partenaire (voir `f05` / `f06`).
 - Les frères, sœurs et demi-frères/sœurs sont déduits automatiquement.
+
+### `places.json` — coordonnées des lieux
+
+```json
+{
+  "Lyon": { "lat": 45.764, "lng": 4.8357, "country": "France" }
+}
+```
+
+- La clé doit être **exactement** le nom utilisé dans les champs `place` de `persons.json` et `families.json`.
+- Un lieu sans coordonnées est signalé dans le bandeau d'erreurs et n'apparaît pas sur la carte.
+- Pour trouver des coordonnées : clic droit sur un lieu dans Google Maps ou [openstreetmap.org](https://www.openstreetmap.org).

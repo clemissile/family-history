@@ -8,7 +8,15 @@ interface Props {
   onClose: () => void
   onSelect: (id: string) => void
   onRecenter: (id: string) => void
+  view: 'tree' | 'map'
+  onShowInTree: (id: string) => void
+  onShowOnMap: (id: string) => void
 }
+
+const PRIMARY_BUTTON =
+  'rounded-lg bg-amber-400 px-4 py-2 font-medium text-white hover:bg-amber-500 dark:bg-amber-600 dark:hover:bg-amber-500 cursor-pointer'
+const SECONDARY_BUTTON =
+  'rounded-lg border border-slate-200 px-4 py-2 font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800 cursor-pointer'
 
 const STATUS_LABEL = { married: 'Marié(e)s', divorced: 'Divorcé(e)s', partners: 'En couple' }
 
@@ -47,7 +55,7 @@ function EventLine({ label, event }: { label: string; event?: LifeEvent | null }
   )
 }
 
-export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }: Props) {
+export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter, view, onShowInTree, onShowOnMap }: Props) {
   const parents = parentsOf(person.id)
   const siblings = siblingsOf(person.id)
   const unions = unionsOf(person.id)
@@ -133,15 +141,23 @@ export function PersonDetails({ person, isRoot, onClose, onSelect, onRecenter }:
           </Section>
         )}
 
-        {!isRoot && (
-          <button
-            type="button"
-            onClick={() => onRecenter(person.id)}
-            className="rounded-lg bg-amber-400 px-4 py-2 font-medium text-white hover:bg-amber-500 dark:bg-amber-600 dark:hover:bg-amber-500 cursor-pointer"
-          >
-            Centrer l'arbre sur {person.firstName}
-          </button>
-        )}
+        <div className="flex flex-col gap-2">
+          {view === 'tree' && !isRoot && (
+            <button type="button" onClick={() => onRecenter(person.id)} className={PRIMARY_BUTTON}>
+              Centrer l'arbre sur {person.firstName}
+            </button>
+          )}
+          {view === 'map' && (
+            <button type="button" onClick={() => onShowInTree(person.id)} className={PRIMARY_BUTTON}>
+              🌳 Voir {person.firstName} dans l'arbre
+            </button>
+          )}
+          {view === 'tree' && (
+            <button type="button" onClick={() => onShowOnMap(person.id)} className={SECONDARY_BUTTON}>
+              🗺️ Voir ses lieux sur la carte
+            </button>
+          )}
+        </div>
       </div>
     </aside>
   )

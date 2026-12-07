@@ -1,12 +1,18 @@
 import { useMemo, useState } from 'react'
+import { FamilyMap } from './components/FamilyMap'
 import { FamilyTree } from './components/FamilyTree'
 import { PersonDetails } from './components/PersonDetails'
 import { PersonSearch } from './components/PersonSearch'
 import { ThemeToggle } from './components/ThemeToggle'
+import { ViewSwitch, type ViewMode } from './components/ViewSwitch'
 import { buildTreeNodes, fullName, persons, personsById, settings, validateData } from './lib/family'
+import { validatePlaces } from './lib/places'
+import { useTheme } from './lib/theme'
 
 export default function App() {
-  const errors = useMemo(() => validateData(), [])
+  const errors = useMemo(() => [...validateData(), ...validatePlaces()], [])
+  const { theme, toggle: toggleTheme } = useTheme()
+  const [view, setView] = useState<ViewMode>('tree')
   const nodes = useMemo(() => buildTreeNodes(), [])
   const [rootId, setRootId] = useState(personsById.has(settings.rootId) ? settings.rootId : persons[0]?.id)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -19,18 +25,30 @@ export default function App() {
     setSelectedId(id)
   }
 
+  const showInTree = (id: string) => {
+    recenter(id)
+    setView('tree')
+  }
+
+  const showOnMap = (id: string) => {
+    setSelectedId(id)
+    setView('map')
+  }
+
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
       <header className="z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:gap-4 sm:px-6 sm:py-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div className="min-w-0 shrink">
+        <div className="hidden min-w-0 shrink sm:block">
           <h1 className="truncate text-base font-bold sm:text-lg">{settings.title}</h1>
           <p className="hidden truncate text-xs text-slate-500 sm:block dark:text-slate-400">
-            {persons.length} personnes{root && <> · centré sur {fullName(root)}</>}
+            {persons.length} personnes
+            {view === 'tree' && root && <> · centré sur {fullName(root)}</>}
           </p>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
-          <PersonSearch onPick={recenter} />
-          <ThemeToggle />
+          <ViewSwitch value={view} onChange={setView} />
+          <PersonSearch onPick={view === 'tree' ? recenter : setSelectedId} />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
 
@@ -47,7 +65,9 @@ export default function App() {
 
       <main className="flex min-h-0 flex-1">
         <div className="min-w-0 flex-1">
-          {rootId ? (
+          {view === 'map' ? (
+            <FamilyMap selectedId={selectedId} onSelect={setSelectedId} />
+          ) : rootId ? (
             <FamilyTree nodes={nodes} rootId={rootId} selectedId={selectedId} onSelect={setSelectedId} onRecenter={recenter} />
           ) : (
             <p className="p-6">Aucune personne dans src/data/persons.json</p>
@@ -64,6 +84,9 @@ export default function App() {
                 onClose={() => setSelectedId(null)}
                 onSelect={setSelectedId}
                 onRecenter={recenter}
+                view={view}
+                onShowInTree={showInTree}
+                onShowOnMap={showOnMap}
               />
             </div>
           </>

@@ -1,0 +1,11 @@
+{
+  "Lyon": { "lat": 45.764, "lng": 4.8357, "country": "France" },
+  "Villeurbanne": { "lat": 45.7719, "lng": 4.8902, "country": "France" },
+  "Grenoble": { "lat": 45.1885, "lng": 5.7245, "country": "France" },
+  "Chambéry": { "lat": 45.5646, "lng": 5.9178, "country": "France" },
+  "Annecy": { "lat": 45.8992, "lng": 6.1294, "country": "France" },
+  "Paris": { "lat": 48.8566, "lng": 2.3522, "country": "France" },
+  "Genève": { "lat": 46.2044, "lng": 6.1432, "country": "Suisse" },
+  "Marseille": { "lat": 43.2965, "lng": 5.3698, "country": "France" },
+  "Nantes": { "lat": 47.2184, "lng": -1.5536, "country": "France" }
+}

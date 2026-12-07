@@ -16,7 +16,7 @@ export function PersonSearch({ onPick }: { onPick: (id: string) => void }) {
   }, [query])
 
   return (
-    <div className="relative w-full sm:w-72">
+    <div className="relative w-full sm:w-56 lg:w-72">
       <input
         type="search"
         value={query}
