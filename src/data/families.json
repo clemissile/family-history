@@ -1,7 +1,7 @@
 [
   { "id": "f01", "partners": ["p01", "p02"], "status": "married", "marriage": { "date": "1946-09-21", "place": "Champeaux-sur-Sarthe" }, "children": ["p03", "p04", "p05", "p06", "p07"] },
   { "id": "f02", "partners": ["p07", "p08"], "status": "married", "marriage": { "date": "1995-07-29", "place": "Moulins-la-Marche" }, "children": ["p09", "p10"] },
-  { "id": "f03", "partners": ["p11", "p12"], "status": "married", "marriage": { "date": "1920-06-05", "place": "Champeaux-sur-Sarthe" }, "children": ["p02"] },
+  { "id": "f03", "partners": ["p11", "p12"], "status": "married", "marriage": { "date": "1920-06-05", "place": "Champeaux-sur-Sarthe" }, "children": ["p02", "p94", "p95", "p96", "p97"] },
   { "id": "f04", "partners": ["p13", "p14"], "status": "married", "marriage": { "date": "1922-10-17", "place": "Aunou-sur-Orne" }, "children": ["p01", "p15", "p16"] },
   { "id": "f05", "partners": ["p15", "p17"], "status": "married", "marriage": { "date": "1947-01-18", "place": "Aunou-sur-Orne" }, "children": [] },
   { "id": "f06", "partners": ["p16", "p18"], "status": "married", "marriage": { "date": "1958-04-19" }, "children": [] },

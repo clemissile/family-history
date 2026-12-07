@@ -89,6 +89,10 @@
   { "id": "p89", "firstName": "Soazig", "lastName": "Joubert", "gender": "female", "birth": {}, "notes": "" },
   { "id": "p90", "firstName": "Swan", "lastName": "Guibert", "gender": "male", "birth": {}, "notes": "" },
   { "id": "p91", "firstName": "Mona", "lastName": "Guibert", "gender": "female", "birth": {}, "notes": "" },
-  { "id": "p92", "firstName": "Jérémy", "lastName": "Martin", "gender": "male", "birth": {}, "notes": "" },
-  { "id": "p93", "firstName": "Gaspard", "lastName": "Ganivet-Martin", "gender": "male", "birth": { "date": "2026-09-11", "place": "La Roche-sur-Yon" }, "notes": "" }
+  { "id": "p92", "firstName": "Jérémy", "lastName": "Martin", "gender": "male", "birth": { "date":  "1991-12-24", "place": "La Roche-sur-Yon" }, "notes": "" },
+  { "id": "p93", "firstName": "Gaspard", "lastName": "Ganivet-Martin", "gender": "male", "birth": { "date": "2026-09-11", "place": "La Roche-sur-Yon" }, "notes": "" },
+  { "id": "p94", "firstName": "Marie-Thérèse", "lastName": "Toutain", "birthName": "Moulin", "gender": "female", "birth": {}, "notes": "" },
+  { "id": "p95", "firstName": "André", "lastName": "Moulin", "gender": "male", "birth": {}, "notes": "" },
+  { "id": "p96", "firstName": "Roger", "lastName": "Moulin", "gender": "male", "birth": {}, "notes": "" },
+  { "id": "p97", "firstName": "Marc", "lastName": "Moulin", "gender": "male", "birth": {}, "notes": "" }
 ]
