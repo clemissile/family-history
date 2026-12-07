@@ -90,7 +90,8 @@ export default function App() {
           <>
             {/* Mobile : feuille en bas de l'écran avec fond assombri ; desktop : panneau latéral */}
             <div className="fixed inset-0 z-30 bg-black/40 md:hidden" onClick={() => setSelectedId(null)} aria-hidden />
-            <div className="fixed inset-x-0 bottom-0 z-40 h-[min(75dvh,40rem)] overflow-hidden rounded-t-2xl shadow-2xl md:static md:z-auto md:h-auto md:w-80 md:shrink-0 md:rounded-none md:shadow-none lg:w-96">
+            {/* isolate : l'en-tête collant de la fiche (z-10) ne doit pas passer devant les suggestions de recherche */}
+            <div className="fixed inset-x-0 bottom-0 z-40 isolate h-[min(75dvh,40rem)] overflow-hidden rounded-t-2xl shadow-2xl md:static md:z-auto md:h-auto md:w-80 md:shrink-0 md:rounded-none md:shadow-none lg:w-96">
               <PersonDetails
                 person={selected}
                 isRoot={selected.id === rootId}
