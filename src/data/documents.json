@@ -1,15 +1,14 @@
 [
   {
     "id": "d01",
-    "title": "Mariage de Jean et Monique",
+    "title": "Lettre d'Eugène Moulin à Thérèse Revert",
     "type": "photo",
-    "date": "1958-09-06",
-    "place": "Grenoble",
-    "file": "/documents/photo-mariage-jean-monique-1958.svg",
-    "personIds": ["p05", "p07"],
+    "date": "1920-03-03",
+    "file": "/documents/lettre-eugene-therese-1920.webp",
+    "personIds": ["p11", "p12"],
     "familyId": "f03",
-    "description": "Photo prise sur le parvis de l'église à la sortie de la cérémonie. (Fausse photo d'exemple, à remplacer.)",
-    "transcription": "Au dos, à l'encre : « Jean & Monique — 6 septembre 1958 — Grenoble »",
-    "source": "Album de famille, boîte n°1"
+    "description": "Trois mois avant leur mariage, Eugène souhaite un bon anniversaire à sa fiancée Thérèse. Elle a vingt ans !",
+    "transcription": "3.3.20\n\nAu commencement de votre vingtième année recevez de celui qui vous aime, c'est plus doux souhaits de bonheur\n\n Mademoiselle\nThérèse Revert\nChampeaux\nOrne",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
   }
 ]
