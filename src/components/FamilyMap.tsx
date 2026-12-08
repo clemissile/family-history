@@ -233,7 +233,7 @@ export function FamilyMap({ selectedId, onSelect }: Props) {
                         : 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400',
                     ].join(' ')}
                   >
-                    {EVENT_ICONS[t]} {EVENT_LABELS[t]}s
+                    {EVENT_ICONS[t]} {EVENT_LABELS[t]}
                   </button>
                 )
               })}
