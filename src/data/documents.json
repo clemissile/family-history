@@ -31,5 +31,100 @@
     "personIds": ["p25"],
     "transcription": "Diplôme d'honneur\n\nMédaille de Notre-Dame de Séez\n\nD'après le témoignage de Monsieur le Curé et de Messieurs les Membres du Conseil paroissial de Champeaux-sur-Sarthe\nConfirmé par l'avis favorable de Monsieur le Doyen de Bazoches-sur-Hoëne\nSur la proposition de la Commission diocésaine,\nNous voulons donner une attestation publique de notre estime à\nMonsieur Auguste Revert\nqui, depuis cinquante-trois ans, exerce avec dignité et dévouement, les fonctions d'organiste, dans l'église de Champeaux-sur-Sarthe\nAussi, en lui adressant Nos félicitations et Nos remerciements, Nous lui décernons la \"Médaille de Notre-Dame de Séez\", avec ses droits et prérogatives.\nDonné à Séez, sous Notre seing, Notre sceau et le contre-seing de Notre Chancelier, le 21 avril 1939, en la fête de la Sainte Couronne de Notre-Seigneur.\n\nPar Mandement de Monseigneur l'Évêque",
     "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d04",
+    "title": "Acte de mariage de Léon Ganivet et Madeleine Moulin",
+    "type": "marriage",
+    "date": "1946-09-21",
+    "place": "Champeaux-sur-Sarthe",
+    "file": "/documents/acte-mariage-leon-madeleine-1946.webp",
+    "personIds": ["p01", "p02"],
+    "familyId": "f01",
+    "description": "Extrait d'acte de mariage délivré par la mairie de Champeaux-sur-Sarthe le jour même des noces. Le contrat de mariage avait été passé deux jours plus tôt devant Maître Séguret, notaire à Bazoches-sur-Hoëne.",
+    "transcription": "État français\nAnnée 1946 – Numéro 19\nMairie de Champeaux-sur-Sarthe\n21 septembre mil neuf cent 46\n\nMariage\n\nEntre : Ganivet Léon Joseph Basile\nNé le 15 décembre 1923 à Aunou-sur-Orne\nCanton de Sées, départ. de l'Orne\nProfession : cultivateur\nDomicilié à Aunou-sur-Orne\nFils de Ganivet Henri Émilien\net de Robinet Angèle Marie Françoise\n\nEt : Moulin Madeleine Henriette Désirée\nNée le 25 novembre 1923 à Champeaux-sur-Sarthe\nCanton de Bazoches-sur-Hoëne, départ. de l'Orne\nProfession : cultivatrice\nDomiciliée à Champeaux-sur-Sarthe\nFille de Moulin Eugène Désiré Pierre\net de Revert Thérèse Marie Juliette\n\nContrat de mariage passé devant Me Séguret, notaire à Bazoches-sur-Hoëne, le 19 septembre 1946\n\nDélivré le 21 septembre 1946\nL'Officier de l'État Civil",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d05",
+    "title": "Bénédiction apostolique pour le mariage de Léon et Madeleine",
+    "type": "other",
+    "date": "1946-09-21",
+    "place": "Champeaux-sur-Sarthe",
+    "file": "/documents/benediction-apostolique-mariage-1946.webp",
+    "personIds": ["p01", "p02"],
+    "familyId": "f01",
+    "description": "Le mariage religieux, célébré par l'abbé Dessennes, reçoit la bénédiction du pape Pie XII.",
+    "transcription": "Très Saint Père\n\nLéon Ganivet et Madeleine Moulin, humblement prosternés aux pieds de Votre Sainteté, implorent la faveur de la Bénédiction Apostolique à l'occasion de leur Mariage religieux célébré à Champeaux-sur-Sarthe, le 21 sept. 1946",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d06",
+    "title": "Fascicule de mobilisation d'Eugène Moulin",
+    "type": "military",
+    "date": "1914",
+    "file": "/documents/fascicule-mobilisation-eugene-moulin.webp",
+    "personIds": ["p12"],
+    "description": "Eugène fête ses vingt ans le 1er août 1914, le jour même de la mobilisation générale. Il est appelé sous les drapeaux le 15 décembre 1914.",
+    "transcription": "Fascicule de mobilisation\n\nClasse de recrutement : 1914\nNuméro au registre matricule : 802\n4e Région\n\nNom et prénoms : Moulin Eugène Désiré Pierre\nNé le 1er août 1894 à Saint-Aubin-de-Courteraie (Orne)\nProfession : Cultivateur\nGrade : Soldat de 2me Classe, Service Auxiliaire\nDomicile : Champeaux-sur-Sarthe\nCanton de Bazoches-sur-Hoëne\nDépartement de l'Orne",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d07",
+    "title": "Brevet militaire de conduite de Léon Ganivet",
+    "type": "military",
+    "date": "1945-04-06",
+    "place": "Mirebeau",
+    "file": "/documents/brevet-militaire-leon-ganivet-1945.webp",
+    "personIds": ["p01"],
+    "description": "Appelé dans l'infanterie le 22 février 1945, Léon est envoyé en formation à Mirebeau (Vienne), où il obtient le brevet militaire de conduite des véhicules automobiles.",
+    "transcription": "République française\nBrevet militaire\nvalable pour la conduite des véhicules automobiles de l'Armée ou de la Marine\n\nTitulaire : Ganivet Léon\nGrade : 2e classe\nNé le 15.12.23 à Aunou, dépt Orne\nDomicile : Aunou-sur-Orne, dépt Orne\nCorps instructeur : Train divisionnaire\nMirebeau, le 6.4.1945\nLe Capitaine Janin, Président de la Commission d'examen",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d08",
+    "title": "Certificat d'études primaires de Léon Ganivet",
+    "type": "other",
+    "date": "1935-07-01",
+    "place": "Alençon",
+    "file": "/documents/certificat-etudes-leon-ganivet-1935.webp",
+    "personIds": ["p01"],
+    "description": "Léon obtient son certificat d'études avec la mention « Très bien ». Le certificat d'études, passeport pour le travail à 13 ans.",
+    "transcription": "Académie de Caen – République française – Département de l'Orne\nInstruction publique\n\nCertificat d'études primaires\n\nVu le certificat en date du 1er juillet 1935, par lequel la Commission cantonale de Sées, siégeant pour la session de 1935, atteste que Mr Ganivet (Léon, Joseph, Basile), né le 15 décembre 1923, à Aunou-sur-Orne, département de l'Orne, a été jugé digne d'obtenir le Certificat d'études primaires avec la mention Très bien.\n\nDélivré à M. Ganivet le présent Certificat d'études primaires, pour servir et valoir ce que de droit.\n\nAlençon, le 1er juillet 1935",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d09",
+    "title": "Diplôme de distribution des prix de Madeleine Moulin",
+    "type": "other",
+    "date": "1934-07-29",
+    "place": "Champeaux-sur-Sarthe",
+    "file": "/documents/prix-madeleine-moulin-1934.webp",
+    "personIds": ["p02"],
+    "description": "Chaque année, la distribution des prix récompense les meilleurs élèves de l'école communale de Champeaux.",
+    "transcription": "Distribution des prix\n\nÉcole de Champeaux-sur-Sarthe\nClasse 1re division\n1ers prix de calcul, de rédaction, de lecture et récitation, d'histoire et géographie, de sciences, de calcul mental\n2e prix d'orthographe, d'écriture, de dessin\nDécerné à l'élève Madeleine Moulin\nle 29 juillet 1934\nLa Directrice",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d10",
+    "title": "Carte d'identité de conseiller général de Léon Ganivet",
+    "type": "other",
+    "date": "1964-04-13",
+    "place": "Alençon",
+    "file": "/documents/carte-conseiller-general-leon-1964.webp",
+    "personIds": ["p01"],
+    "description": "Élu au conseil général de l'Orne le 15 mars 1964 à la suite de Pierre Séguret, Léon représentera le canton de Bazoches-sur-Hoëne pendant 37 ans.",
+    "transcription": "Ministère de l'Intérieur – Préfecture de l'Orne\nNo 59\n\nCarte d'identité de Conseiller Général\n\nM. Ganivet Léon\nNé le 15 décembre 1923 à Aunou-sur-Orne\nConseiller Général du Canton de Bazoches-sur-Hoëne\nAlençon, le 13 avril 1964\nLe Préfet",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d11",
+    "title": "« L'hirondelle », chanson préférée de Thérèse",
+    "type": "other",
+    "file": "/documents/chanson-hirondelle-therese.webp",
+    "personIds": ["p11"],
+    "description": "Thérèse partage avec son père Auguste l'amour de la musique et du chant. Extrait d'un cahier d'écolier, sans doute celui de Thérèse.",
+    "transcription": "Refrain\n\nChère hirondelle pars\nNe me dis pas adieu\nGarde à ton aile, en souvenir\nMon ruban bleu\nDe te revoir, j'ai l'espérance\nSouviens-toi, de moi, de la France\nPars, pars, pars\nEt ne me dis pas adieu",
+    "source": "Livre « Photos en partages » de Michel Ganivet"
   }
 ]
