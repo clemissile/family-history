@@ -1,4 +1,8 @@
 [
+  { "id": "p9959", "firstName": "Germaine", "lastName": "Chantepie", "birthName": "Ernoux", "gender": "female", "birth": { "date": "1902-09-26", "place": "Pré-en-Pail" }, "death": { "date": "1979-03-17", "place": "Blois" }, "notes": "Autres noms : Louise, Jeanne" },
+  { "id": "p9960", "firstName": "Alexandre", "lastName": "Chantepie", "gender": "male", "birth": { "date": "1907-05-09", "place": "Boitron" }, "death": { "date": "1973-12-12", "place": "Courtomer" }, "notes": "Autres noms : Ernest, Joseph" },
+  { "id": "p9961", "firstName": "Berthe", "lastName": "Halloche", "birthName": "Rousier", "gender": "female", "birth": { "date": "1905-04-22", "place": "Courcité" }, "death": { "date": "1979-10-12", "place": "L'Aigle" }, "notes": "Autres noms : Marcelline, Eugènie" },
+  { "id": "p9962", "firstName": "Robert", "lastName": "Halloche", "gender": "male", "birth": { "date": "1901-05-05", "place": "Saint-Mars-du-Désert" }, "death": { "date": "1961-12-25", "place": "Saint-Georges-le-Gaultier" }, "notes": "Autres noms : Eugène, Constant" },
   { "id": "p9963", "firstName": "Aline", "lastName": "Halloche", "gender": "female", "birth": { "date": "2001-12-28", "place": "L'Aigle" }, "notes": "" },
   { "id": "p9964", "firstName": "Margaux", "lastName": "Bigeard", "gender": "female", "birth": { "date": "1998-04-25", "place": "Talence" }, "notes": "" },
   { "id": "p9965", "firstName": "Léana", "lastName": "Bigeard", "birthName": "Halloche", "gender": "female", "birth": { "date": "1997-01-03", "place": "L'Aigle" }, "notes": "" },
@@ -34,7 +38,7 @@
   { "id": "p9995", "firstName": "Nadine", "lastName": "Touchard", "birthName": "Halloche", "gender": "female", "birth": { "date": "1961-10-05", "place": "Mortagne-au-Perche" }, "notes": "" },
   { "id": "p9996", "firstName": "Patrice", "lastName": "Halloche", "gender": "male", "birth": {}, "notes": "" },
   { "id": "p9997", "firstName": "Jocelyne", "lastName": "Frebet", "birthName": "Halloche", "gender": "female", "birth": {}, "notes": "" },
-  { "id": "p9998", "firstName": "Robert", "lastName": "Halloche", "gender": "male", "birth": {}, "death": {}, "notes": "" },
+  { "id": "p9998", "firstName": "Robert", "lastName": "Halloche", "gender": "male", "birth": { "date": "1926-05-29", "place": "Saint-Paul-le-Gaultier" }, "death": {}, "notes": "" },
   { "id": "p9999", "firstName": "Rolande", "lastName": "Halloche", "birthName": "Chantepie", "gender": "female", "birth": { "date": "1935-06-23", "place": "Saint-Germain-le-Vieux" }, "death": { "date": "2024-05-20", "place": "Moulins-la-Marche" }, "notes": "" },
   { "id": "p01", "firstName": "Léon", "lastName": "Ganivet", "gender": "male", "birth": { "date": "1923-12-15", "place": "Aunou-sur-Orne" }, "death": { "date": "2014-07-30", "place": "Alençon" }, "occupation": "Cultivateur", "notes": "Maire de Bazoches-sur-Hoëne pendant 36 ans (1965-2001) et conseiller général de l'Orne pendant 37 ans (1964-2001).", "photo": "/photos/p01.webp" },
   { "id": "p02", "firstName": "Madeleine", "lastName": "Ganivet", "birthName": "Moulin", "gender": "female", "birth": { "date": "1923-11-25", "place": "Champeaux-sur-Sarthe" }, "death": { "date": "2021-01-20", "place": "Bazoches-sur-Hoëne" }, "occupation": "Cultivatrice", "notes": "", "photo": "/photos/p02.webp" },
