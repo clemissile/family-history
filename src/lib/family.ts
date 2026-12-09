@@ -251,3 +251,27 @@ export function focusTreeNodes(
   })
   return { nodes: result, collapsed }
 }
+
+/** Parcours en profondeur depuis `starts` en suivant `next`, en ne gardant que les personnes connues. */
+function closure(starts: string[], next: (id: string) => string[]): Set<string> {
+  const ids = new Set(starts)
+  const stack = [...starts]
+  while (stack.length) {
+    for (const id of next(stack.pop()!)) {
+      if (!ids.has(id) && personsById.has(id)) {
+        ids.add(id)
+        stack.push(id)
+      }
+    }
+  }
+  return ids
+}
+
+/**
+ * Parents par le sang de la personne : elle-même, tous ses ascendants et tous les descendants de ceux-ci
+ * (enfants, frères et sœurs, neveux, oncles et tantes, cousins…). Les conjoints n'en font pas partie.
+ */
+export function bloodRelativeIds(rootId: string): Set<string> {
+  const ancestors = closure([rootId], (id) => families.filter((f) => f.children.includes(id)).flatMap((f) => f.partners))
+  return closure([...ancestors], (id) => families.filter((f) => f.partners.includes(id)).flatMap((f) => f.children))
+}

@@ -2,7 +2,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from 'react-leaflet'
-import { formatDate, fullName, personsById } from '../lib/family'
+import { formatDate, fullName, bloodRelativeIds, personsById } from '../lib/family'
 import { EVENT_ICONS, EVENT_LABELS, collectEvents, places } from '../lib/places'
 import type { PlaceEvent, PlaceEventType } from '../types'
 
@@ -85,18 +85,30 @@ function ResizeHandler() {
 }
 
 interface Props {
+  /** Personne centrée : seuls les lieux de ses parents par le sang sont affichés */
+  rootId: string
   selectedId: string | null
   onSelect: (id: string) => void
 }
 
-export function FamilyMap({ selectedId, onSelect }: Props) {
-  const allEvents = useMemo(() => collectEvents().filter((e) => places[e.place]), [])
+export function FamilyMap({ rootId, selectedId, onSelect }: Props) {
+  const allEvents = useMemo(() => {
+    const lineage = bloodRelativeIds(rootId)
+    // Un mariage est conservé dès qu'un des partenaires appartient à la lignée
+    return collectEvents().filter((e) => places[e.place] && e.personIds.some((id) => lineage.has(id)))
+  }, [rootId])
   const years = allEvents.map(yearOf).filter((y): y is number => y !== null)
   const minYear = Math.min(...years)
   const maxYear = Math.max(...years)
 
   const [types, setTypes] = useState<Set<PlaceEventType>>(new Set(ALL_TYPES))
   const [range, setRange] = useState<[number, number]>([minYear, maxYear])
+  // La période est réinitialisée quand la personne centrée change
+  const [rangeRoot, setRangeRoot] = useState(rootId)
+  if (rangeRoot !== rootId) {
+    setRangeRoot(rootId)
+    setRange([minYear, maxYear])
+  }
   const [filtersOpen, setFiltersOpen] = useState(() => !window.matchMedia(MOBILE_QUERY).matches)
 
   const events = allEvents.filter((e) => {
@@ -118,8 +130,8 @@ export function FamilyMap({ selectedId, onSelect }: Props) {
   const personPlaces = new Set(personEvents.map((e) => e.place))
   const path = personEvents.map((e) => [places[e.place].lat, places[e.place].lng] as [number, number])
 
-  const focusKey = selectedId && personEvents.length ? `person:${selectedId}` : 'all'
-  const fitPoints = focusKey === 'all' ? allEvents.map((e) => [places[e.place].lat, places[e.place].lng] as [number, number]) : path
+  const focusKey = selectedId && personEvents.length ? `person:${selectedId}` : `lineage:${rootId}`
+  const fitPoints = focusKey.startsWith('lineage:') ? allEvents.map((e) => [places[e.place].lat, places[e.place].lng] as [number, number]) : path
 
   const toggleType = (t: PlaceEventType) =>
     setTypes((prev) => {
@@ -130,6 +142,7 @@ export function FamilyMap({ selectedId, onSelect }: Props) {
     })
 
   const selected = selectedId ? personsById.get(selectedId) : undefined
+  const root = personsById.get(rootId)
   const panelClass =
     'rounded-xl border border-slate-200 bg-white/95 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95'
 
@@ -270,19 +283,23 @@ export function FamilyMap({ selectedId, onSelect }: Props) {
         )}
       </div>
 
-      {/* Parcours de la personne sélectionnée */}
-      {selected && (
-        <div className={`absolute top-3 right-3 z-[1000] hidden max-w-xs px-3 py-2 text-xs md:block ${panelClass}`}>
-          {personEvents.length > 0 ? (
-            <>
+      {/* Lignée affichée et parcours de la personne sélectionnée */}
+      <div className={`absolute top-3 right-3 z-[1000] hidden max-w-xs space-y-1 px-3 py-2 text-xs md:block ${panelClass}`}>
+        {root && (
+          <div>
+            Famille de sang de <strong>{fullName(root)}</strong>
+          </div>
+        )}
+        {selected &&
+          (personEvents.length > 0 ? (
+            <div>
               <span className="mr-1 inline-block h-0.5 w-4 border-t-2 border-dashed border-rose-500 align-middle" />
               Parcours de <strong>{fullName(selected)}</strong>
-            </>
+            </div>
           ) : (
-            <span className="text-slate-500 dark:text-slate-400">Aucun lieu connu pour {fullName(selected)}</span>
-          )}
-        </div>
-      )}
+            <div className="text-slate-500 dark:text-slate-400">Aucun lieu connu pour {fullName(selected)}</div>
+          ))}
+      </div>
     </div>
   )
 }
