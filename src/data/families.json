@@ -1,4 +1,13 @@
 [
+  { "id": "f972", "partners": ["p9934", "p9933"], "status": "married", "marriage": { "date": "1822-04-16", "place": "Courcité" }, "children": ["p9938"] },
+  { "id": "f973", "partners": ["p9936", "p9935"], "status": "married", "marriage": { "date": "1817-12-31", "place": "Izé" }, "children": ["p9937"] },
+  { "id": "f974", "partners": ["p9938", "p9937"], "status": "married", "marriage": { "date": "1849-07-17", "place": "Saint-Thomas-de-Courceriers" }, "children": ["p9952"] },
+  { "id": "f975", "partners": ["p9940", "p9939"], "status": "married", "children": ["p9944"] },
+  { "id": "f976", "partners": ["p9942", "p9941"], "status": "married", "children": ["p9943"] },
+  { "id": "f977", "partners": ["p9944", "p9943"], "status": "married", "marriage": { "date": "1786-02-23", "place": "Gesvres" }, "children": ["p9947"] },
+  { "id": "f978", "partners": ["p9946", "p9945"], "status": "married", "children": ["p9950"] },
+  { "id": "f979", "partners": ["p9948", "p9947"], "status": "married", "marriage": { "date": "1826-08-31" }, "children": ["p9949"] },
+  { "id": "f980", "partners": ["p9950", "p9949"], "status": "married", "marriage": { "date": "1864-01-23", "place": "Courcité" }, "children": ["p9954"] },
   { "id": "f981", "partners": ["p9951", "p9952"], "status": "married", "marriage": { "date": "1898-10-03", "place": "Saint-Mars-du-Désert" }, "children": ["p9962"] },
   { "id": "f982", "partners": ["p9953", "p9954"], "status": "married", "marriage": { "date": "1896-04-11", "place": "Villaines-la-Juhel" }, "children": ["p9961"] },
   { "id": "f983", "partners": ["p9955", "p9956"], "status": "married", "marriage": { "date": "1906-10-20", "place": "Boitron" }, "children": ["p9960"] },
