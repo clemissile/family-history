@@ -9,6 +9,7 @@
   "Chevaigné-du-Maine": { "lat": 48.4369, "lng": -0.3833, "country": "France" },
   "Courtoulin": { "lat": 48.5289, "lng": 0.4769, "country": "France" },
   "Douaumont": { "lat": 49.221, "lng": 5.432, "country": "France" },
+  "Échauffour": { "lat": 48.7408, "lng": 0.3878, "country": "France" },
   "Feings": { "lat": 48.5457, "lng": 0.6340, "country": "France" },
   "Ferrière-la-Verrerie": { "lat": 48.653, "lng": 0.377, "country": "France" },
   "Housseau": { "lat": 48.4684, "lng": -0.5224, "country": "France" },
@@ -18,12 +19,16 @@
   "Le Pin-la-Garenne": { "lat": 48.443, "lng": 0.547, "country": "France" },
   "La Roche-sur-Yon": { "lat": 46.6667, "lng": -1.4333, "country": "France" },
   "Montchevrel": { "lat": 48.5730, "lng": 0.3391, "country": "France" },
+  "Mortagne-au-Perche": { "lat": 48.5203, "lng": 0.5472, "country": "France" },
   "Moulins-la-Marche": { "lat": 48.65, "lng": 0.476, "country": "France" },
+  "Nécy": { "lat": 48.8319, "lng": -0.1156, "country": "France" },
   "Niort-la-Fontaine": { "lat": 48.4333, "lng": -0.5333, "country": "France" },
   "Saint-Aubin-d'Appenai": { "lat": 48.5362, "lng": 0.3392, "country": "France" },
   "Saint-Aubin-de-Courteraie": { "lat": 48.6097, "lng": 0.4394, "country": "France" },
   "Sainte-Céronne-les-Mortagne": { "lat": 48.5678, "lng": 0.5328, "country": "France" },
+  "Saint-Germain-le-Vieux": { "lat": 48.6114, "lng": 0.3141, "country": "France" },
   "Saint-Ouen-de-Sécherouvre": { "lat": 48.6006, "lng": 0.4894, "country": "France" },
   "Sainte-Scolasse-sur-Sarthe": { "lat": 48.5775, "lng": 0.3922, "country": "France" },
-  "Soligny-la-Trappe": { "lat": 48.615, "lng": 0.5355, "country": "France" }
+  "Soligny-la-Trappe": { "lat": 48.615, "lng": 0.5355, "country": "France" },
+  "Talence": { "lat": 44.808, "lng": -0.588, "country": "France" }
 }
