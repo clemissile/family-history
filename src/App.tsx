@@ -36,7 +36,7 @@ export default function App() {
   }
 
   const showOnMap = (id: string) => {
-    setSelectedId(id)
+    recenter(id)
     setView('map')
   }
 
@@ -54,12 +54,12 @@ export default function App() {
           <h1 className="truncate text-base font-bold sm:text-lg">{settings.title}</h1>
           <p className="hidden truncate text-xs text-slate-500 sm:block dark:text-slate-400">
             {persons.length} personnes · {documents.length} document{documents.length > 1 ? 's' : ''}
-            {view === 'tree' && root && <> · centré sur {fullName(root)}</>}
+            {(view === 'tree' || view === 'map') && root && <> · centré sur {fullName(root)}</>}
           </p>
         </div>
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:flex-none sm:gap-3">
           <ViewSwitch value={view} onChange={setView} />
-          <PersonSearch onPick={view === 'tree' ? recenter : view === 'about' ? showInTree : setSelectedId} />
+          <PersonSearch onPick={view === 'tree' || view === 'map' ? recenter : view === 'about' ? showInTree : setSelectedId} />
           <button
             type="button"
             onClick={() => setView('about')}
@@ -96,8 +96,8 @@ export default function App() {
             <AboutPage />
           ) : view === 'documents' ? (
             <DocumentLibrary selectedId={selectedId} onOpen={openDocument} onClearPerson={() => setSelectedId(null)} />
-          ) : view === 'map' ? (
-            <FamilyMap selectedId={selectedId} onSelect={setSelectedId} />
+          ) : view === 'map' && rootId ? (
+            <FamilyMap rootId={rootId} selectedId={selectedId} onSelect={setSelectedId} />
           ) : rootId ? (
             <FamilyTree nodes={nodes} rootId={rootId} selectedId={selectedId} onSelect={setSelectedId} onRecenter={recenter} />
           ) : (
