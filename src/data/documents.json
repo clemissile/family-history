@@ -126,5 +126,17 @@
     "description": "Thérèse partage avec son père Auguste l'amour de la musique et du chant. Extrait d'un cahier d'écolier, sans doute celui de Thérèse.",
     "transcription": "Refrain\n\nChère hirondelle pars\nNe me dis pas adieu\nGarde à ton aile, en souvenir\nMon ruban bleu\nDe te revoir, j'ai l'espérance\nSouviens-toi, de moi, de la France\nPars, pars, pars\nEt ne me dis pas adieu",
     "source": "Livre « Photos en partages » de Michel Ganivet"
+  },
+  {
+    "id": "d12",
+    "title": "Registre matricule militaire d'Isidore Rousier",
+    "type": "military",
+    "date": "1891",
+    "place": "Courcité",
+    "file": "/documents/registre-matricule-isidore-rousier.webp",
+    "personIds": ["p9954"],
+    "description": "Fiche matricule n° 970 d'Isidore Rousier, cultivateur à Courcité. Dragon de 1892 à 1895, il passe ensuite dans la réserve puis dans l'armée territoriale (train des équipages). Il est rappelé à la mobilisation générale d'août 1914.",
+    "transcription": "Nom : Rousier\nPrénoms : Isidore Jean Baptiste\nNuméro matricule du recrutement : 970\n\nÉtat civil\nNé le 29 août 1871 à Courcité, canton de Villaines-la-Juhel, département de la Mayenne\nRésidant à Courcité\nProfession de cultivateur\nFils de Constant Louis et de Papillon Désirée, domiciliés à Courcité\nN° 65 de tirage dans le canton de Villaines-la-Juhel\n\nDécision du conseil de révision : Bon\nCompris dans la 1re partie de la liste\n\nDegré d'instruction générale : 3\n\nDétail des services : Parti pour le 29e Régiment de Dragons le 14 Novembre 1892, arrivé au corps le dit jour, immatriculé sous le no 1159. Cavalier 1ère classe le 18 juillet 1894. Envoyé le 24 septembre 1895 en congé en attestant son passage dans la réserve. Certificat de BC accordé.\n\nRéserve : A accomplie une 1re période d'exercices dans le 13e régiment de Cuirassiers du 26 septembre au 29 octobre 1898. Dispensé de la 2ème période en 1901 comme soutien de famille.\nPassé dans l'armée territoriale le 1er novembre 1905 (4e escadron du train des équipages militaires).\n\nRappelé à l'activité au 4e escadron du train par décret de mobilisation générale du 1er août 1914.\nCampagne contre l'Allemagne.\n\n",
+    "source": "Archives départementales de la Mayenne, registres matricules, R1403, n° 970 : https://archives.lamayenne.fr/archives-en-ligne/ark:/37963/r74277zid0nk/f1?context=militaire::530119556&locale=fr"
   }
 ]

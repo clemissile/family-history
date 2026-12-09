@@ -1,8 +1,12 @@
 [
+  { "id": "f981", "partners": ["p9951", "p9952"], "status": "married", "marriage": { "date": "1898-10-03", "place": "Saint-Mars-du-Désert" }, "children": ["p9962"] },
+  { "id": "f982", "partners": ["p9953", "p9954"], "status": "married", "marriage": { "date": "1896-04-11", "place": "Villaines-la-Juhel" }, "children": ["p9961"] },
+  { "id": "f983", "partners": ["p9955", "p9956"], "status": "married", "marriage": { "date": "1906-10-20", "place": "Boitron" }, "children": ["p9960"] },
+  { "id": "f984", "partners": ["p9958", "p9957"], "status": "married", "marriage": { "date": "1901-11-09", "place": "Pré-en-Pail" }, "children": ["p9959"] },
   { "id": "f985", "partners": ["p9960", "p9959"], "status": "married", "marriage": { "date": "1934-05-29", "place": "Montchevrel" }, "children": ["p9999"] },
   { "id": "f986", "partners": ["p9962", "p9961"], "status": "married", "marriage": { "date": "1926-05-18", "place": "Averton" }, "children": ["p9998"] },
   { "id": "f987", "partners": ["p9965", "p9964"], "status": "married", "marriage": { "date": "2026-02-14", "place": "Nécy" }, "children": [] },
-  { "id": "f988", "partners": ["p9991", "p9966"], "status": "married", "children": ["p9965", "p9963"] },
+  { "id": "f988", "partners": ["p9991", "p9966"], "status": "married", "marriage": { "date": "2000-07-29", "place": "Moulins-la-Marche" }, "children": ["p9965", "p9963"] },
   { "id": "f989", "partners": ["p9969", "p9968"], "status": "partners", "children": ["p9967"] },
   { "id": "f990", "partners": ["p9972"], "status": "divorced", "children": ["p9971", "p9970"] },
   { "id": "f991", "partners": ["p9974"], "status": "divorced", "children": ["p9973"] },
